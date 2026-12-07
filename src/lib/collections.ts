@@ -39,7 +39,7 @@ export const collections: Collection[] = [
       { name: 'title', label: 'Title', type: 'text', required: true },
       { name: 'excerpt', label: 'Summary', type: 'textarea', required: true, rows: 2, help: 'One or two sentences. Shown on cards and in Google results.' },
       { name: 'img', label: 'Cover photo', type: 'photo', default: 'kerala', help: 'Shown at the top of the article and on its card. Upload your own or pick one of ours. Landscape photos work best.' },
-      { name: 'body', label: 'Article', type: 'markdown', required: true, rows: 22, help: 'Use the buttons above the box for headings, bold text, lists, links and photos. Press Preview to see how it will look.' },
+      { name: 'body', label: 'Article', type: 'markdown', required: true, rows: 22, help: 'Use the buttons above the box for headings, subheadings, bold text, lists, quotes, links and photos. Text pasted from Word or Google Docs keeps its headings and lists. Press Preview to see how it will look.' },
       { name: 'tag', label: 'Tag', type: 'text', required: true, default: 'Update', help: 'A short label such as Germany, Nursing or Guide.' },
       { name: 'published', label: 'Published', type: 'checkbox', default: false, help: 'Leave unticked to save a draft that is not on the site.' },
       { name: 'published_at', label: 'Publish date', type: 'datetime', help: 'Filled in automatically the first time you publish. A future date schedules the post, but it only appears after the next save or deploy.' },

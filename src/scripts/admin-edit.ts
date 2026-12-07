@@ -1,6 +1,7 @@
 // Browser side of the admin edit form: photo upload and picker, the article formatting buttons,
 // preview, and a warning before leaving with unsaved changes.
 import { marked } from 'marked';
+import { htmlToMarkdown } from '../lib/html-to-md';
 
 // Vercel rejects request bodies over 4.5 MB, so large phone photos are shrunk here first.
 // The server makes the final WebP sizes, so this only needs to be "big enough".
@@ -139,6 +140,16 @@ document.querySelectorAll<HTMLElement>('.md-tools').forEach((bar) => {
     ta.dispatchEvent(new Event('input', { bubbles: true }));
   });
 
+  // Text copied from Word, Google Docs or a web page arrives as HTML: keep its headings, lists and bold as Markdown.
+  ta.addEventListener('paste', (e) => {
+    const html = e.clipboardData?.getData('text/html');
+    if (!html) return;
+    const md = htmlToMarkdown(new DOMParser().parseFromString(html, 'text/html').body);
+    if (!md) return;
+    e.preventDefault();
+    insert(blankBefore() + md + blankAfter());
+  });
+
   bar.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-md]');
     if (!btn) return;
@@ -146,7 +157,7 @@ document.querySelectorAll<HTMLElement>('.md-tools').forEach((bar) => {
     const kind = btn.dataset.md;
     if (kind === 'preview') {
       const on = pv.hidden;
-      if (on) pv.innerHTML = marked.parse(ta.value || '*Nothing written yet.*', { async: false }) as string;
+      if (on) pv.innerHTML = marked.parse(ta.value || '*Nothing written yet.*', { async: false, breaks: true }) as string;
       pv.hidden = !on;
       ta.hidden = on;
       btn.setAttribute('aria-pressed', String(on));
@@ -155,6 +166,8 @@ document.querySelectorAll<HTMLElement>('.md-tools').forEach((bar) => {
       return;
     }
     if (kind === 'h2') return prefixLines(() => '## ', 'Heading');
+    if (kind === 'h3') return prefixLines(() => '### ', 'Subheading');
+    if (kind === 'quote') return prefixLines(() => '> ', 'Quote');
     if (kind === 'ul') return prefixLines(() => '- ', 'List item');
     if (kind === 'ol') return prefixLines((i) => `${i + 1}. `, 'List item');
     if (kind === 'bold') {
