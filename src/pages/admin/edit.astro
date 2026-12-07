@@ -152,9 +152,11 @@ const publicUrl = c.key === 'posts' && before?.published ? `/blog/${before.slug}
           <label for={`f-${f.name}`}>{f.label} {f.required && <small>(required)</small>}</label>
           <div class="md-tools" role="toolbar" aria-label="Formatting">
             <button type="button" data-md="h2">Heading</button>
+            <button type="button" data-md="h3">Subheading</button>
             <button type="button" data-md="bold"><b>Bold</b></button>
             <button type="button" data-md="ul">• List</button>
             <button type="button" data-md="ol">1. List</button>
+            <button type="button" data-md="quote">Quote</button>
             <button type="button" data-md="link">Link</button>
             <button type="button" data-md="photo">Add photo</button>
             <input type="file" accept="image/*" hidden data-md-file />

@@ -141,13 +141,19 @@
 
 /* CMS: blog */
 .update-date { margin-top: 8px !important; font-size: 0.84rem !important; }
-.article { max-width: 46em; color: var(--ink-2); }
+main:has(.doc-main .article) .page-title { font-weight: 640; }
+.article { max-width: 46em; color: var(--ink-2); line-height: 1.7; overflow-wrap: break-word; }
 .article-date { margin: 0 0 22px; font-size: 0.9rem; color: var(--ink-2); }
-.article > * + * { margin-top: 16px; }
-.article h2 { margin-top: 36px; font-family: var(--serif); font-size: clamp(1.45rem, 1vw + 1.1rem, 1.85rem); line-height: 1.18; font-weight: 500; color: var(--ink); }
-.article h3 { margin-top: 26px; font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; font-weight: 520; color: var(--ink); }
-.article ul, .article ol { padding-left: 1.3em; display: grid; gap: 8px; }
+.article > * + * { margin-top: 1.25rem; }
+.article h1, .article h2 { margin-top: 2.5rem; font-family: var(--serif); font-size: clamp(1.5rem, 1vw + 1.15rem, 1.95rem); line-height: 1.2; font-weight: 640; color: var(--ink); }
+.article h3 { margin-top: 1.9rem; font-family: var(--sans); font-size: 1.15rem; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.article :is(h1, h2, h3) + * { margin-top: 0.75rem; }
+.article strong { font-weight: 700; color: var(--ink); }
+.article ul, .article ol { padding-left: 1.5em; display: grid; gap: 8px; }
+.article li > ul, .article li > ol { margin-top: 8px; }
+.article li::marker { color: var(--ink); }
 .article ul { list-style: disc; }
+.article ul ul { list-style: circle; }
 .article ol { list-style: decimal; }
 .article a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .article blockquote { padding-left: 16px; border-left: 3px solid var(--coral); font-style: italic; }
