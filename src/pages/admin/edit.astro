@@ -47,7 +47,7 @@ if (Astro.request.method === 'POST') {
     if (action === 'delete' && id) {
       if (c.key === 'users' && id === me.id) throw new Error('You cannot delete your own login.');
       await sql.unsafe(`delete from "${c.table}" where id = $1`, [id]);
-      await revalidate(Astro.url.origin, c.revalidate(before!, before!));
+      await revalidate(Astro.url.origin, c.revalidate(before!, before!), Astro.cache);
       return Astro.redirect(`${listUrl}&done=deleted`);
     }
 
@@ -89,7 +89,7 @@ if (Astro.request.method === 'POST') {
       );
     }
     const saved = (await sql.unsafe(`select * from "${c.table}" where id = $1`, [savedId]))[0];
-    await revalidate(Astro.url.origin, c.revalidate(saved, before ?? undefined));
+    await revalidate(Astro.url.origin, c.revalidate(saved, before ?? undefined), Astro.cache);
     return Astro.redirect(`/admin/edit/?c=${c.key}&id=${savedId}&done=saved`);
   } catch (err: any) {
     error = err?.code === '23505'

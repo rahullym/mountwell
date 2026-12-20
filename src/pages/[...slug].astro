@@ -1,12 +1,14 @@
 ---
-// Rendered on request and cached on Vercel's edge (ISR), so CMS edits show up without a rebuild.
+// Rendered on request and cached on Vercel's edge (ISR) or Amplify's edge, so CMS edits show up without a rebuild.
 import Page from '../components/Page.astro';
 import { pages } from '../data/pages';
+import { pageCache } from '../lib/revalidate';
 
 export const prerender = false;
 
 const path = `/${Astro.params.slug ?? ''}/`.replace(/\/+/g, '/');
 const page = pages.find((p) => p.path === path);
 if (!page) return new Response(null, { status: 404 });
+if (Astro.cache?.enabled) Astro.cache.set(pageCache);
 ---
 <Page page={page} />

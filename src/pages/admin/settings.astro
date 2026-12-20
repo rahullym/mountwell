@@ -29,7 +29,7 @@ if (Astro.request.method === 'POST') {
       else await sql`insert into settings (key, value) values (${s.key}, ${next[s.key]})
         on conflict (key) do update set value = excluded.value, updated_at = now()`;
     }
-    await revalidate(Astro.url.origin, await allPaths());
+    await revalidate(Astro.url.origin, await allPaths(), Astro.cache);
     return Astro.redirect('/admin/settings/?done=saved');
   } catch (err: any) {
     error = err?.message ?? 'Something went wrong while saving.';

@@ -1,0 +1,15 @@
+// AWS Amplify Hosting build for mountbell.com (test address only for now; the live site is still on Vercel).
+// Runtime variables are set in the Amplify app: DATABASE_URL (RDS teknoppy-website-dbs, database mountbell),
+// RESEND_API_KEY, and optionally LEAD_TO / LEAD_FROM.
+{
+  "name": "mountbell",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build:amplify",
+    "output_directory": ".amplify"
+  }
+}

@@ -18,7 +18,9 @@ import { site, waLink } from '../data/site';
 
 interface Props { title: string; description: string; schema?: object[]; noindex?: boolean }
 const { title, description, schema = [], noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+// Always the trailing-slash form (on Amplify the server sees paths without the slash).
+const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(canonicalPath, site.url).href;
 
 const org = {
   '@context': 'https://schema.org',
