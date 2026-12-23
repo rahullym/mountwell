@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /_emdash/admin
 
 Sitemap: https://mountbell.com/sitemap-index.xml
 Sitemap: https://mountbell.com/sitemap-blog.xml

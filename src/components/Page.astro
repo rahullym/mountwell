@@ -5,7 +5,8 @@ import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
 import FinalCta from './FinalCta.astro';
 import { site, waLink, teamPhotos, galleryPhotos } from '../data/site';
-import { getReviews, getOpenings, getPosts, formatDate, openingCategories } from '../lib/content';
+import Article from './Article.astro';
+import { getReviews, getOpenings, getPosts, formatDate } from '../lib/content';
 import { pageAt, trail } from '../data/pages';
 import { photoSrc, photoAltFor } from '../lib/photos';
 import type { Page } from '../data/pages/types';
@@ -14,7 +15,7 @@ interface Props { page: Page }
 const { page } = Astro.props;
 const crumbs = trail(page);
 const wa = waLink(page.wa ?? `Hi Mount Bell, I have a question about ${page.crumb.toLowerCase()}.`);
-const photo = page.photo ?? (page.img ? { src: photoSrc(page.img, 'wide'), alt: photoAltFor(page.img), w: 1400, h: 820 } : null);
+const photo = page.photo ?? (page.img ? { src: photoSrc(page.img, 'wide'), alt: page.imgAlt ?? photoAltFor(page.img), w: 1400, h: 820 } : null);
 const related = (page.related ?? []).map(pageAt);
 const hasForm = page.blocks.some((b) => b.type === 'form');
 
@@ -24,7 +25,6 @@ const reviews = uses('reviews') ? await getReviews() : [];
 const openingSets = new Map(await Promise.all(page.blocks.flatMap((b) => (b.type === 'openings' ? [b.category ?? 'all'] : []))
   .map(async (c) => [c, await getOpenings(c === 'all' ? undefined : c)] as const)));
 const posts = uses('posts') ? await getPosts() : [];
-const categoryName = Object.fromEntries(openingCategories);
 const waApply = (title: string, country: string) => waLink(`Hi Mount Bell, I would like to apply for the ${title} opening in ${country}.`);
 // Openings blocks on hub pages disappear when there is nothing open; the openings page shows its empty message.
 const visible = page.blocks.filter((b) => b.type !== 'openings' || b.empty || (openingSets.get(b.category ?? 'all')?.length ?? 0) > 0);
@@ -186,14 +186,14 @@ if (faqItems.length) schema.push({ '@context': 'https://schema.org', '@type': 'F
                   <ul class="openings">
                     {list.map((o) => (
                       <li class="opening" id={`opening-${o.id}`}>
-                        <p class="opening-meta"><span class="label">{categoryName[o.category] ?? o.category}</span><span>{[o.location, o.country].filter(Boolean).join(', ')}</span></p>
+                        <p class="opening-meta"><span class="label">{o.category}</span><span>{[o.location, o.country].filter(Boolean).join(', ')}</span></p>
                         <h3>{o.title}</h3>
                         {o.salary && <p class="opening-salary">{o.salary}</p>}
                         <p>{o.summary}</p>
                         {o.requirements.trim() && <ul class="dots">{o.requirements.split('\n').map((r) => r.trim()).filter(Boolean).map((r) => <li>{r}</li>)}</ul>}
                         <div class="opening-foot">
                           <a class="btn btn-wa btn-sm" href={waApply(o.title, o.country)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Apply on WhatsApp</a>
-                          <span class="small muted">Listed {formatDate(o.created_at)}</span>
+                          <span class="small muted">Listed {formatDate(o.listed)}</span>
                         </div>
                       </li>
                     ))}
@@ -214,7 +214,7 @@ if (faqItems.length) schema.push({ '@context': 'https://schema.org', '@type': 'F
                       <span class="label">{p.tag}</span>
                       <h3><a href={`/blog/${p.slug}/`}>{p.title}</a></h3>
                       <p>{p.excerpt}</p>
-                      <p class="update-date">{formatDate(p.published_at)}</p>
+                      <p class="update-date">{formatDate(p.date)}</p>
                     </article>
                   ))}
                 </div>
@@ -224,7 +224,8 @@ if (faqItems.length) schema.push({ '@context': 'https://schema.org', '@type': 'F
             {b.type === 'html' && (
               <div class="article">
                 {b.date && <p class="article-date">{b.date}</p>}
-                <Fragment set:html={b.html} />
+                {b.html && <Fragment set:html={b.html} />}
+                {b.article && <Article content={b.article} />}
               </div>
             )}
 

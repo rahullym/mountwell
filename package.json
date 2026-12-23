@@ -6,24 +6,45 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:amplify": "DEPLOY_TARGET=amplify astro build",
+    "build:amplify": "node scripts/patch-amplify-adapter.mjs && DEPLOY_TARGET=amplify astro build && node scripts/amplify-postbuild.ts",
     "preview": "astro preview",
-    "vercel-config": "node scripts/vercel-config.mjs",
-    "cms:setup": "node --env-file-if-exists=.env.local scripts/cms-setup.ts",
-    "cms:user": "node --env-file-if-exists=.env.local scripts/cms-user.ts",
+    "start": "node ./dist/server/entry.mjs",
+    "cms:seed": "node scripts/emdash/build-seed.ts",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@astrojs/node": "^11.2.2",
+    "@astrojs/react": "^6.0.6",
     "@astrojs/sitemap": "^3.7.4",
-    "@astrojs/vercel": "^11.0.17",
-    "@aws-amplifygen3/adapter-astro": "^1.0.1",
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/s3-request-presigner": "^3.1196.0",
     "@fontsource-variable/anek-malayalam": "^5.3.0",
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
-    "astro": "^7.3.5",
-    "marked": "^18.1.2",
-    "postgres": "^4.0.0",
-    "sharp": "^0.35.5"
+    "astro": "^7.4.13",
+    "emdash": "^1.8.0",
+    "pg": "^8.23.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@aws-amplifygen3/adapter-astro": "^1.0.1",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "marked": "^18.4.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "overrides": {
+    "@vercel/nft": {
+      "glob": "^14.0.4"
+    }
+  },
+  "emdash": {
+    "label": "Mount Bell",
+    "seed": "seed/seed.json"
   }
 }

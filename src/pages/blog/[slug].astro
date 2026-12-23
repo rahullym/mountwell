@@ -1,5 +1,4 @@
 ---
-import { marked } from 'marked';
 import Page from '../../components/Page.astro';
 import { getPost, formatDate } from '../../lib/content';
 import type { Page as PageData } from '../../data/pages/types';
@@ -19,8 +18,9 @@ const page: PageData = {
   h1: post.title,
   lede: post.excerpt.replace(/</g, '&lt;'),
   img: post.img,
+  imgAlt: post.alt,
   wa: `Hi Mount Bell, I read "${post.title}" and have a question.`,
-  blocks: [{ type: 'html', html: (await marked.parse(post.body, { breaks: true })).replace(/<img /g, '<img loading="lazy" decoding="async" '), date: `Published ${formatDate(post.published_at)}` }],
+  blocks: [{ type: 'html', article: post.body, date: `Published ${formatDate(post.date)}` }],
   related: ['/blog/', '/free-immigration-assessment/'],
 };
 ---

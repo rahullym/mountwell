@@ -6,3 +6,8 @@ dist
 !.env.example
 .DS_Store
 /.amplify/
+
+# local EmDash data
+data.db*
+uploads/
+.emdash/

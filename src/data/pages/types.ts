@@ -21,7 +21,7 @@ export type Block =
   // Filled from the CMS database at request time
   | { type: 'openings'; h2?: string; intro?: string; category?: 'nursing' | 'jobs'; empty?: string; more?: boolean }
   | { type: 'posts'; h2?: string; empty?: string }
-  | { type: 'html'; html: string; date?: string };
+  | { type: 'html'; html?: string; article?: import('../../lib/article').PortableNode[]; date?: string };
 
 export interface Page {
   path: string;          // '/services/pr-visa/'
@@ -34,7 +34,8 @@ export interface Page {
   tagline?: string;      // short line under the h1
   lede: string;
   acts?: { check: string; wa: string };  // button labels in the page head; adds a call button
-  img?: string;          // destination photo slug in /public/img/dest
+  img?: string;          // destination photo slug in /public/img/dest, or a CMS photo's address
+  imgAlt?: string;       // description of a CMS photo
   photo?: { src: string; alt: string; w: number; h: number };
   accent?: string;       // CSS colour for the photo edge and label
   wide?: boolean;        // hubs: full-width body, no adviser card

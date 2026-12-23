@@ -1,6 +1,7 @@
 // AWS Amplify Hosting build for mountbell.com (test address only for now; the live site is still on Vercel).
-// Runtime variables are set in the Amplify app: DATABASE_URL (RDS teknoppy-website-dbs, database mountbell),
-// RESEND_API_KEY, and optionally LEAD_TO / LEAD_FROM.
+// Set in the Amplify app: DATABASE_URL (RDS teknoppy-website-dbs, database mountbell), S3_BUCKET / S3_REGION /
+// S3_ENDPOINT / S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY (photos), EMDASH_SITE_URL, RESEND_API_KEY, and optionally
+// LEAD_TO / LEAD_FROM. EMDASH_ADMIN_LOCKED=1 closes the CMS.
 {
   "name": "mountbell",
   "env": {

@@ -1,112 +1,80 @@
-import { copyFile, readdir, readFile, writeFile } from 'node:fs/promises';
+// @ts-check
+import { existsSync } from 'node:fs';
+import { loadEnvFile } from 'node:process';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
 import amplify from '@aws-amplifygen3/adapter-astro';
+import node from '@astrojs/node';
+import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
+import emdash, { local } from 'emdash/astro';
+import { postgres, sqlite } from 'emdash/db';
+import { passwordLogin } from './src/auth/password/index.ts';
 import { pages } from './src/data/pages/index.ts';
-import { moved, htaccess } from './redirects.mjs';
-import { pageCache } from './src/lib/revalidate.ts';
+import { MAX_UPLOAD_MB } from './src/lib/uploads.ts';
+import { moved } from './redirects.mjs';
 
-// Writes dist/.htaccess so Apache/LiteSpeed hosts (Hostinger) send real 301s for the old URLs.
-const apacheRedirects = {
-  name: 'apache-redirects',
-  hooks: {
-    'astro:build:done': async ({ dir }) => writeFile(new URL('.htaccess', dir), htaccess()),
-  },
-};
+// Makes local settings available as process.env, as they are on the host. Already-set values win.
+for (const file of ['.env.local', '.env']) if (existsSync(file)) loadEnvFile(file);
 
-// Admin pages and /api/ routes must never be cached. The adapter writes their routes without the trailing slash this
-// site uses (^/admin/edit$), so /admin/edit/ would fall through to the cached catch-all route.
-// This rewrites them to accept the slash. It fails the build if the routes are not where expected.
-const adminRoutesFix = {
-  name: 'admin-routes-fix',
-  hooks: {
-    'astro:build:done': async () => {
-      const file = new URL('./.vercel/output/config.json', import.meta.url);
-      const config = JSON.parse(await readFile(file, 'utf8'));
-      let fixed = 0;
-      let api = 0;
-      for (const r of config.routes) {
-        if (typeof r.src !== 'string' || r.dest !== '_render') continue;
-        if (/^\^\/admin(\/[a-z]+)?\$$/.test(r.src)) fixed++;
-        else if (/^\^\/api\/[a-z]+\$$/.test(r.src)) api++;
-        else continue;
-        r.src = r.src.replace(/\$$/, '/?$');
-      }
-      if (fixed < 5) throw new Error(`admin-routes-fix: expected 5 admin routes in .vercel/output/config.json, found ${fixed}`);
-      if (api < 1) throw new Error('admin-routes-fix: expected the /api/lead route in .vercel/output/config.json');
-      await writeFile(file, JSON.stringify(config, null, '\t'));
-    },
-  },
-};
-
-// Amplify output fixes, run after the adapter has written .amplify/:
-// 1. With trailingSlash 'ignore' the catch-all page route ([...slug]) also matches files such as /favicon.png and
-//    /robots.txt, and it is listed before the static files, so they 404ed. Paths ending in a file extension are left to
-//    the static files (and fall back to the server when there is no such file).
-// 2. The sitemap integration writes its files after the adapter has copied the static files, so copy them over.
-// It fails the build if the output is not where expected.
-const amplifyFixes = {
-  name: 'amplify-fixes',
-  hooks: {
-    'astro:build:done': async ({ dir }) => {
-      const out = new URL('./.amplify/', import.meta.url);
-      const file = new URL('deployment-manifest.json', out);
-      const manifest = JSON.parse(await readFile(file, 'utf8'));
-      const catchAll = manifest.routes.filter((r) => r.source === '^(?:\\/(.*?))?\\/?$' && r.target?.kind === 'compute');
-      if (catchAll.length !== 1) throw new Error(`amplify-fixes: expected 1 catch-all compute route in ${file.pathname}, found ${catchAll.length}`);
-      catchAll[0].source = '^(?!.*\\.[A-Za-z0-9]+$)(?:\\/(.*?))?\\/?$';
-      await writeFile(file, JSON.stringify(manifest, null, 2));
-      const sitemaps = (await readdir(dir)).filter((f) => /^sitemap.*\.xml$/.test(f));
-      if (!sitemaps.length) throw new Error('amplify-fixes: no sitemap files found');
-      await Promise.all(sitemaps.map((f) => copyFile(new URL(f, dir), new URL(`static/${f}`, out))));
-    },
-  },
-};
-
-// Hosting: Vercel by default (the live site). `npm run build:amplify` (DEPLOY_TARGET=amplify) builds for AWS Amplify Hosting.
+// Hosting: AWS Amplify Hosting with DEPLOY_TARGET=amplify (`npm run build:amplify`, see amplify.jsonc), with content
+// in Postgres (DATABASE_URL) and photos in S3 (S3_*). Otherwise a local Node server with SQLite and ./uploads.
 const onAmplify = process.env.DEPLOY_TARGET === 'amplify';
-
-// Pages rendered on request are cached on Vercel's edge. With ISR_BYPASS_TOKEN set, the CMS refreshes
-// a page the moment it is saved; without it, cached pages refresh at most a minute later.
-const bypassToken = process.env.ISR_BYPASS_TOKEN;
-const isr = {
-  exclude: [/^\/admin(\/.*)?$/, /^\/api(\/.*)?$/, /^\/media\/.*$/],
-  ...(bypassToken ? { bypassToken, expiration: false } : { expiration: 60 }),
-};
-
-// On Amplify the adapter installs its own cache provider. Public pages are kept on Amplify's edge for an hour
-// (then served stale while they refresh) and the CMS purges a page the moment it is saved (lib/revalidate.ts),
-// which replaces Vercel's ISR_BYPASS_TOKEN. Admin, /api/ and /media/ routes are not listed, so they are never cached here
-// (/media/ sets its own year-long Cache-Control). Rules match by URL, so the catch-all page ([...slug]) cannot be listed
-// (it would match /admin/ too); it sets the same rule itself.
-const amplifyRouteRules = Object.fromEntries(
-  [
-    '/',
-    '/blog/[slug]',
-    '/sitemap-blog.xml',
-    '/image-credits',
-    '/tools/australia-pr-points-calculator',
-    '/tools/opportunity-card-points-calculator',
-    '/tools/immigration-eligibility-checker',
-  ].map((route) => [route, pageCache]),
-);
+const databaseUrl = process.env.DATABASE_URL;
+const siteUrl = process.env.EMDASH_SITE_URL ?? '';
+const siteHost = URL.canParse(siteUrl) ? new URL(siteUrl).hostname : undefined;
+const file = (/** @type {string} */ path) => new URL(path, import.meta.url);
 
 export default defineConfig({
-  adapter: onAmplify ? amplify() : vercel({ isr }),
-  ...(onAmplify && { routeRules: amplifyRouteRules }),
   site: 'https://mountbell.com',
+  output: 'server',
   // BASE_PATH is only set by the GitHub Pages preview build
   base: process.env.BASE_PATH || '/',
-  // Amplify's edge hands the server the path without its trailing slash, so 'always' would redirect every page to itself.
-  // There the slash is optional; pages still link and point canonical tags at the slash form.
-  trailingSlash: onAmplify ? 'ignore' : 'always',
-  // Fallback redirect pages for hosts that ignore .htaccess
-  redirects: Object.fromEntries(Object.entries(moved).map(([from, to]) => [from.replace(/\/$/, ''), to])),
-  // Pages marked noindex stay out of the sitemap. Remove /about-us/team/ once adviser profiles are added.
-  // Pages rendered on request are not found by the sitemap scan, so they are listed here. Blog posts are in /sitemap-blog.xml.
-  integrations: [sitemap({
-    customPages: ['/', ...pages.filter((p) => !p.noindex).map((p) => p.path)].map((p) => `https://mountbell.com${p}`),
-    filter: (page) => !/\/(image-credits|about-us\/team)\/$/.test(page),
-  }), apacheRedirects, ...(onAmplify ? [amplifyFixes] : [adminRoutesFix])],
+  // Page addresses end with a slash (src/middleware.ts). Astro's own setting would break the CMS's API addresses.
+  trailingSlash: 'ignore',
+  adapter: onAmplify ? amplify() : node({ mode: 'standalone' }),
+  // Amplify has no session store; admin sign-ins are kept in Postgres.
+  ...(databaseUrl && { session: { driver: { entrypoint: file('./src/lib/session-driver.ts') }, ttl: 60 * 60 * 24 * 30 } }),
+  image: {
+    // A local copy of Astro's own image service, which the Amplify adapter leaves alone.
+    service: { entrypoint: './src/lib/image-service.ts' },
+    domains: siteHost ? [siteHost] : [],
+  },
+  security: {
+    checkOrigin: true,
+    allowedDomains: [
+      { hostname: 'mountbell.com', protocol: 'https' },
+      { hostname: 'www.mountbell.com', protocol: 'https' },
+      ...(onAmplify ? [{ hostname: '**.amplify.app', protocol: /** @type {const} */ ('https') }] : [{ hostname: 'localhost' }]),
+    ],
+  },
+  redirects: {
+    ...Object.fromEntries(Object.entries(moved).map(([from, to]) => [from.replace(/\/$/, ''), { status: /** @type {const} */ (301), destination: to }])),
+    // The old admin's address.
+    '/admin': '/_emdash/admin',
+  },
+  integrations: [
+    react(),
+    emdash({
+      authProviders: [passwordLogin()],
+      maxUploadSize: MAX_UPLOAD_MB * 1024 * 1024,
+      database: databaseUrl
+        ? postgres({ connectionString: databaseUrl, pool: { max: 3, connectionTimeoutMillis: 10_000 } })
+        : sqlite({ url: 'file:./data.db' }),
+      storage: process.env.S3_BUCKET
+        ? {
+            entrypoint: fileURLToPath(file('./src/lib/s3-storage.ts')),
+            // Named here so the admin's security policy lets the browser upload straight to the bucket.
+            config: { endpoint: process.env.S3_ENDPOINT || 'https://s3.us-east-1.amazonaws.com' },
+          }
+        : local({ directory: './uploads', baseUrl: '/_emdash/api/media/file' }),
+    }),
+    // Pages marked noindex stay out of the sitemap. Remove /about-us/team/ once adviser profiles are added.
+    // Inner pages are not found by the sitemap scan, so they are listed here. Blog posts are in /sitemap-blog.xml.
+    sitemap({
+      customPages: ['/', ...pages.filter((p) => !p.noindex).map((p) => p.path)].map((p) => `https://mountbell.com${p}`),
+      filter: (page) => !/^\/(image-credits|about-us\/team|admin|account|_emdash)(\/|$)/.test(new URL(page).pathname),
+    }),
+  ],
+  devToolbar: { enabled: false },
 });

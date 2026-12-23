@@ -1,0 +1,8 @@
+---
+// The text of a blog post, written in the CMS.
+import { PortableText } from 'emdash/ui';
+import { article, type PortableNode } from '../lib/article';
+
+interface Props { content: PortableNode[] }
+---
+{article(Astro.props.content).map((piece) => ('html' in piece ? <Fragment set:html={piece.html} /> : <PortableText value={[piece.node] as never} />))}
