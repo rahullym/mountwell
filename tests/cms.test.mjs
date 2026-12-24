@@ -29,6 +29,16 @@ test('the seed holds every post, review, question and card', () => {
   assert.equal(seed.content.posts.filter((p) => p.status === 'draft').length, 2);
 });
 
+test('articles have no stray ** marks, empty lines or headings, repeated title or broken email links', () => {
+  for (const { slug, data } of seed.content.posts) {
+    const words = (b) => (b.children ?? []).map((c) => c.text).join('').trim();
+    assert.ok(data.content.every((b) => words(b)), `${slug}: empty block`);
+    assert.ok(!data.content.some((b) => words(b).includes('**')), `${slug}: **`);
+    assert.notEqual(words(data.content[0]), data.title, `${slug}: title repeated`);
+    for (const { href } of data.content.flatMap((b) => b.markDefs ?? [])) assert.match(href, /^(https?:\/\/|mailto:|tel:|\/|#)/, slug);
+  }
+});
+
 test('a changed phone number is swapped everywhere, including its tel: link', () => {
   const phone = settings.find((s) => s.key === 'phone').builtIn;
   const pairs = replacements({ phone: '+91 90000 00000' });

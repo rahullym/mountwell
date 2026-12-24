@@ -21,8 +21,6 @@ for (const file of ['.env.local', '.env']) if (existsSync(file)) loadEnvFile(fil
 // in Postgres (DATABASE_URL) and photos in S3 (S3_*). Otherwise a local Node server with SQLite and ./uploads.
 const onAmplify = process.env.DEPLOY_TARGET === 'amplify';
 const databaseUrl = process.env.DATABASE_URL;
-const siteUrl = process.env.EMDASH_SITE_URL ?? '';
-const siteHost = URL.canParse(siteUrl) ? new URL(siteUrl).hostname : undefined;
 const file = (/** @type {string} */ path) => new URL(path, import.meta.url);
 
 export default defineConfig({
@@ -38,7 +36,6 @@ export default defineConfig({
   image: {
     // A local copy of Astro's own image service, which the Amplify adapter leaves alone.
     service: { entrypoint: './src/lib/image-service.ts' },
-    domains: siteHost ? [siteHost] : [],
   },
   security: {
     checkOrigin: true,

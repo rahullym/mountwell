@@ -1659,7 +1659,7 @@ export const countries: Page[] = [
         ],
         after: [
           'A refused application is generally not refunded, so lodge only when everything is complete.',
-          '<a href="/fees/">Fees &rarr;</a> &nbsp;·&nbsp; <a href="/tools/migration-cost-calculator/">Cost calculator &rarr;</a>',
+          '<a href="/fees/">Fees &rarr;</a>',
         ],
       },
       {

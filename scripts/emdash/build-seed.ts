@@ -32,7 +32,8 @@ function inline(tokens: Token[], defs: Def[], marks: string[] = []): Span[] {
     }
     if ('tokens' in token && token.tokens) return inline(token.tokens, defs, marks);
     if (token.type !== 'text' && token.type !== 'escape') throw new Error(`Unexpected ${token.type}: ${token.raw}`);
-    // Asterisks left over from typing slips were visible to readers; the words stay.
+    // Asterisks no rule in `slips` covers were visible to readers; the words stay.
+    if (token.text.includes('**')) notes.push(`stray ** left out: ${token.text.slice(0, 90)}`);
     return span(decode(token.text).replace(/\n/g, ' ').replaceAll('**', ''));
   });
 }
@@ -44,7 +45,8 @@ function block(tokens: Token[], more: Partial<PortableNode> = {}): PortableNode 
 const notes: string[] = [];
 function listBlocks(list: Tokens.List, level = 1): PortableNode[] {
   if (list.ordered && Number(list.start) > 1) notes.push(`a numbered list starts at ${list.start}`);
-  return list.items.flatMap((item) => [
+  // An empty bullet showed as a dot with nothing beside it.
+  return list.items.filter((item) => item.text.trim()).flatMap((item) => [
     block(item.tokens.filter((t) => t.type !== 'list' && t.type !== 'space'), { listItem: list.ordered ? 'number' : 'bullet', level }),
     ...item.tokens.filter((t): t is Tokens.List => t.type === 'list').flatMap((l) => listBlocks(l, level + 1)),
   ]);
@@ -52,14 +54,14 @@ function listBlocks(list: Tokens.List, level = 1): PortableNode[] {
 const convert = (markdown: string) => reader.lexer(markdown).flatMap((token): PortableNode[] => {
   switch (token.type) {
     case 'space': return [];
-    case 'heading': return [block(token.tokens ?? [], { style: token.depth < 3 ? 'h2' : 'h3' })];
+    case 'heading': return !token.text.trim() ? [] : [block(token.tokens ?? [], { style: token.depth < 3 ? 'h2' : 'h3' })];
     case 'list': return listBlocks(token as Tokens.List);
     case 'paragraph': return [block(token.tokens ?? [])];
     default: throw new Error(`Unexpected ${token.type}: ${token.raw.slice(0, 80)}`);
   }
 });
 /** HTML reduced to what a reader sees: heading 1 and 2 share one style, and lists look the same with or without <p>. */
-const plain = (html: string) => decode(html.replace(/<(\/?)h1>/g, '<$1h2>').replace(/<li>([\s\S]*?)<\/li>/g, (m) => m.replace(/<\/?p>/g, '')).replace(/<br\s*\/?>/g, '<br>').replace(/\s*(<\/?(?:p|h2|h3|ul|ol|li|br)(?: [^>]*)?>)\s*/g, '$1').replace(/<(h2|h3|p)><\/\1>/g, '').replace(/\s+/g, ' ')).trim();
+const plain = (html: string) => decode(html.replace(/<(\/?)h1>/g, '<$1h2>').replace(/<li>([\s\S]*?)<\/li>/g, (m) => m.replace(/<\/?p>/g, '')).replace(/<br\s*\/?>/g, '<br>').replace(/\s*(<\/?(?:p|h2|h3|ul|ol|li|br)(?: [^>]*)?>)\s*/g, '$1').replace(/<(h2|h3|p|li)><\/\1>/g, '').replace(/\s+/g, ' ')).trim();
 
 // --- Content types ---------------------------------------------------------------------------------------------------
 const position = { slug: 'position', label: 'Order: lower numbers come first', type: 'integer' };
@@ -136,14 +138,45 @@ const photo = (img: string, alt: string, name: string) => {
 const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const status = (r: Row) => (r.published ? 'published' : 'draft');
 
-// Bold text whose closing ** landed on the next line showed its asterisks on the old site ("**Denmark"); it is bold now.
-const mend = (markdown: string) => markdown.replace(/^\*\*(?=\S)([^*\n]+?)[ \t]*\n\*\*(?=\s|$)/gm, (_, text) => { notes.push(`mended bold: ${text}`); return `**${text}**`; });
+// Typing slips around ** left the asterisks showing on the old site and the words not bold. The rules run in this order.
+const slips: [RegExp, string][] = [
+  // "**Denmark" with the closing ** on the next line
+  [/^\*\*(?=\S)([^*\n]+?)[ \t]*\n\*\*(?=\s|$)/gm, '**$1**'],
+  [/^\*\* +\[([^\]\n]+)\]([^*\n]+?)[ \t]*\n\*\*[ \t]*$/gm, '[**$1**]$2'],
+  // the opening ** alone on the line before: "**", then "Can I get **documents attested?" or "What they deliver.** A consultant"
+  [/\n\*\*\n([^*\n]+)\*\*([^*\n]+\?)$/gm, '\n\n**$1$2**'],
+  [/\n\*\*\n([^*\n]+)\*\*/g, '\n\n**$1**'],
+  // a question with only the closing **
+  [/^([^*\n]+\?)\n\*\*$/gm, '**$1**'],
+  // "2.** Learn German.** You"
+  [/^(\d+\.|-)\*\* ?([^*\n]+?) ?\*\* ?/gm, '$1 **$2** '],
+  // "**Choose the 189 **if"
+  [/^(- )?\*\*([^*\s][^*\n]*?) \*\*(?=\S)/gm, '$1**$2** '],
+  // "**- Total: ...**": the last item of the list above it
+  [/^\*\*- ([^*\n]+)\*\*$/gm, '- **$1**\n'],
+  [/^- A\*\*daptation course:/gm, '- **Adaptation course:'],
+  // a ** on its own before a heading
+  [/\n\*\*(?=\n#)/g, '\n'],
+];
+const mend = (markdown: string) => slips.reduce((text, [slip, fixed]) => text.replace(slip, (match, ...groups) => {
+  const result = fixed.replace(/\$(\d)/g, (_, i) => groups[Number(i) - 1] ?? '');
+  notes.push(`mended bold: ${JSON.stringify(match.slice(0, 90))} -> ${JSON.stringify(result.slice(0, 90))}`);
+  return result;
+}), markdown);
+
+// The page shows the title as its main heading, so a copy of it at the top of the article is left out.
+const words = (s: string) => s.replace(/[#*\s]/g, '').toLowerCase();
+const dropTitle = (markdown: string, title: string) => markdown.replace(/^\s*#+ [^\n]*\n?/, (line) => {
+  if (words(line) !== words(title)) return line;
+  notes.push(`repeated title left out: ${title}`);
+  return '';
+});
 
 // Email addresses linked without "mailto:" led to a missing page.
 const mendLinks = (markdown: string) => markdown.replace(/\]\(([^\s()/:]+@[^\s()/:]+)\)/g, (_, email) => { notes.push(`mended email link: ${email}`); return `](mailto:${email})`; });
 
 const posts = old.posts.map((p) => {
-  p.body = mendLinks(mend(p.body));
+  p.body = dropTitle(mendLinks(mend(p.body)), p.title);
   const content = convert(p.body);
   const html = article(content).map((piece) => ('html' in piece ? piece.html : assert.fail())).join('');
   const [now, before] = [plain(html), plain((reader.parse(p.body, { async: false }) as string).replaceAll('**', ''))];
