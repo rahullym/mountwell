@@ -56,7 +56,7 @@ export default defineConfig({
       authProviders: [passwordLogin()],
       maxUploadSize: MAX_UPLOAD_MB * 1024 * 1024,
       database: databaseUrl
-        ? postgres({ connectionString: databaseUrl, pool: { max: 3, connectionTimeoutMillis: 10_000 } })
+        ? postgres({ connectionString: databaseUrl, pool: { max: 2, idleTimeoutMillis: 5_000, connectionTimeoutMillis: 10_000 } })
         : sqlite({ url: 'file:./data.db' }),
       storage: process.env.S3_BUCKET
         ? {
