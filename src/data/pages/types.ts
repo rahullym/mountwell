@@ -16,6 +16,7 @@ export type Block =
   | { type: 'offices'; h2?: string; city?: string }
   | { type: 'reviews'; h2?: string }
   | { type: 'gallery'; h2?: string; caption?: string }
+  | { type: 'candidates'; h2: string; intro?: string }
   | { type: 'team'; h2?: string }
   | { type: 'form'; h2?: string }
   // Filled from the CMS database at request time
