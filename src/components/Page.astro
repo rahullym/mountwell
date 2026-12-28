@@ -4,9 +4,11 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
 import FinalCta from './FinalCta.astro';
+import Candidates from './Candidates.astro';
 import { site, waLink, teamPhotos, galleryPhotos } from '../data/site';
 import { getReviews, getOpenings, getPosts, formatDate, openingCategories } from '../lib/content';
 import { pageAt, trail } from '../data/pages';
+import { candidateCountries, candidateId } from '../data/candidates';
 import { photoSrc, photoAltFor } from '../lib/photos';
 import type { Page } from '../data/pages/types';
 
@@ -36,6 +38,10 @@ const schema: object[] = [{
 }];
 const faqItems = page.blocks.flatMap((b) => (b.type === 'faq' ? b.items : []));
 if (faqItems.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) });
+if (uses('candidates')) {
+  const people = candidateCountries.flatMap((c) => c.groups.flatMap((g) => g.people.map((p) => ({ name: [p.name, p.role, c.name].filter(Boolean).join(', '), url: `${site.url}${page.path}#${candidateId(p, c)}` }))));
+  schema.push({ '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: people.length, itemListElement: people.map((p, i) => ({ '@type': 'ListItem', position: i + 1, ...p })) });
+}
 ---
 <Base title={page.title} description={page.description} schema={schema} noindex={page.noindex}>
   <div class="wrap">
@@ -234,6 +240,8 @@ if (faqItems.length) schema.push({ '@context': 'https://schema.org', '@type': 'F
                 {b.caption && <p class="snaps-cap" style="margin-bottom:0">{b.caption}</p>}
               </>
             )}
+
+            {b.type === 'candidates' && <Candidates />}
 
             {b.type === 'team' && (
               site.team.length > 0 ? (

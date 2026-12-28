@@ -1,0 +1,95 @@
+---
+// Candidate stories grouped by country, with a country filter. Content comes from src/data/candidates.ts.
+import { site } from '../data/site';
+import { candidateCountries, candidateId } from '../data/candidates';
+
+const monthName = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2);
+---
+<ul class="cand-trust">
+  <li><strong>Government licensed</strong><span>Ministry of External Affairs licence <a href="/about-us/licences/">{site.licence.number}</a></span></li>
+  <li><strong>Established in {site.foundedYear}</strong><span>Offices you can visit in <a href="/immigration-consultants-kochi/">Kochi</a> and <a href="/immigration-consultants-thrissur/">Thrissur</a></span></li>
+  <li><strong>No false promises</strong><span>We do not guarantee any job or visa. The destination country decides.</span></li>
+</ul>
+<ul class="cand-filter" aria-label="Show stories by country">
+  <li><a class="chip" href="#candidates" data-show="all" aria-current="true">All stories</a></li>
+  {candidateCountries.map((c) => <li><a class="chip" href={`#${c.slug}`} data-show={c.slug}>{c.name}</a></li>)}
+</ul>
+<div id="candidates">
+  {candidateCountries.map((c) => (
+    <section class="cand-country" id={c.slug} data-country={c.slug} aria-labelledby={`h-${c.slug}`}>
+      <div class="cand-head">
+        <h3 id={`h-${c.slug}`}>{c.heading}</h3>
+        <p set:html={c.text} />
+      </div>
+      <div>
+        {c.groups.map((g) => {
+          const Name = g.heading ? 'h5' : 'h4';
+          return (
+            <>
+              {g.heading && <h4 class="cand-sub">{g.heading}</h4>}
+              <ul class="cand-list">
+                {g.people.map((p) => {
+                  const id = candidateId(p, c);
+                  return (
+                    <li class="cand" id={id}>
+                      {p.photo === false
+                        ? <span class="cand-ph" aria-hidden="true">{initials(p.name)}</span>
+                        : <img src={`/img/candidates/${id}.webp`} alt={[p.name, p.role, `Mount Bell success story, ${c.name}`].filter(Boolean).join(', ')} width="72" height="72" loading="lazy" decoding="async" />}
+                      <div>
+                        <Name class="cand-name">{p.name}</Name>
+                        <p>{[p.role, c.name].filter(Boolean).join(' · ')}</p>
+                        {p.date && <p class="cand-date">{p.date[0]} <time datetime={p.date[1]}>{monthName(p.date[1])}</time></p>}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</div>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.cand-filter a');
+  const countries = document.querySelectorAll<HTMLElement>('.cand-country');
+  links.forEach((link) => link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const show = link.dataset.show;
+    links.forEach((l) => l.setAttribute('aria-current', String(l === link)));
+    countries.forEach((c) => { c.hidden = show !== 'all' && c.dataset.country !== show; });
+  }));
+
+  // On phones a long list starts at six people; the button is hidden on wider screens.
+  document.querySelectorAll<HTMLElement>('.cand-list').forEach((list) => {
+    const n = list.children.length;
+    if (n < 8) return;
+    list.classList.add('is-short');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'cand-more';
+    more.textContent = `Show all ${n}`;
+    more.addEventListener('click', () => {
+      const next = list.children[6] as HTMLElement;
+      list.classList.remove('is-short');
+      more.remove();
+      next.tabIndex = -1;
+      next.focus({ preventScroll: true });
+    });
+    list.after(more);
+  });
+
+  // A link straight to one person must open the list they are hidden in.
+  const openTarget = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    const list = target?.closest('.is-short');
+    if (!target || !list) return;
+    (list.nextElementSibling as HTMLButtonElement).click();
+    target.scrollIntoView();
+  };
+  openTarget();
+  addEventListener('hashchange', openTarget);
+</script>

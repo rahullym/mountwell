@@ -186,14 +186,15 @@ export const about: Page[] = [
   },
   {
     path: '/success-stories/', crumb: 'Success stories', wide: true,
-    title: 'Immigration Success Stories from Kerala | Mount Bell',
-    description: 'Immigration success stories from Kerala: Mount Bell clients describe their visa process in their own words, with photos from their travel days.',
+    title: 'Success Stories: Malta, Denmark, Maldives | Mount Bell',
+    description: 'Meet Mount Bell candidates who moved abroad for work: allied assistants and radiographers in Malta, CNC machinists in Latvia, plus the Maldives and Denmark.',
     h1: 'Immigration Success Stories from Kerala',
-    lede: 'What clients say about working with Mount Bell, and a few photographs from the days they left.',
+    lede: 'Meet candidates who found work abroad with Mount Bell, with photographs from the days they left.',
     cta: { heading: 'Start Your Own Story', text: 'Tell us your profession and where you want to go. We will tell you plainly what is possible.' },
     blocks: [
-      { type: 'reviews', h2: 'In their own words' },
       { type: 'gallery', h2: 'Travel days', caption: 'Mount Bell candidates on their way out and after arrival.' },
+      { type: 'candidates', h2: 'Candidate stories by country', intro: 'Choose a country to see who went, the job they took and, where we have it, the visa date.' },
+      { type: 'reviews', h2: 'In their own words' },
       { type: 'prose', h2: 'How to read a success story', body: [
         'A story on any consultant’s website shows that a route worked for one person. It does not tell you that it will work for you. Outcomes depend on your own qualification, experience, age and language scores, and the final decision always rests with the destination country.',
         'That is why the first thing we do is an honest eligibility assessment. If you would like to speak to a past client who took the route you are considering, ask your consultant.',
