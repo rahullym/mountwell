@@ -14,15 +14,15 @@ const contactBlock = (h2: string, text: string, waMsg: string, assessmentText = 
   h2,
   body: [text],
   list: [
-    'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-    `WhatsApp: <a href="${waLink(waMsg)}" target="_blank" rel="noopener">+91 9207014777</a>`,
-    'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+    'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+    `WhatsApp: <a href="${waLink(waMsg)}" target="_blank" rel="noopener">+91 92070 14777</a>`,
+    'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
     `Email: <a href="mailto:${site.email}">${site.email}</a>`,
     `<a href="${assessmentUrl}">${assessmentText} →</a>`,
   ],
   after: [
-    '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-    '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+    '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+    '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
   ],
 });
 
@@ -36,7 +36,7 @@ const pagesRaw: Page[] = [
     description: 'Mount Bell immigration services in one place: PR, skilled migration, work visas, nursing careers, visa documentation, family and visitor visas. Free assessment.',
     h1: 'Mount Bell Immigration Services — Find the Right Service for Your Move Abroad',
     tagline: 'Every service, one team, offices in Thrissur and Kochi.',
-    lede: 'Mount Bell immigration services help Indian applicants settle, work or reunite with family abroad. We handle permanent residence, work visas, nurse recruitment, skills assessments, visa documents, family and visitor visas, and language coaching, from offices in Thrissur and Kochi and online across India. Start with your goal below, or book a free assessment.',
+    lede: 'Mount Bell immigration services help Indian applicants settle, work or reunite with family abroad. We handle permanent residence, work visas, nurse recruitment, skills assessments, visa documents, family and visitor visas from offices in Kochi and Thrissur and online across India, and online language coaching. Start with your goal below, or book a free assessment.',
     acts: { check: 'Book a free assessment', wa: 'WhatsApp an adviser' },
     blocks: [
       {
@@ -46,7 +46,7 @@ const pagesRaw: Page[] = [
           { title: 'MEA Recruiting Agent Licence', text: `Licence ${site.licence.number} (<a href="${site.licence.verifyUrl}" target="_blank" rel="noopener">verify on eMigrate</a>)` },
           { title: 'Two Kerala Branch Offices', text: 'Offices in Thrissur and Kochi, plus online consultations for overseas migration support across India' },
           { title: 'Complete Verification Before Payment', text: 'Every job offer, document, fee and timeline verified and written down before you start' },
-          { title: 'One Dedicated Adviser', text: 'One named consultant stays with your file from assessment to departure across all services' },
+          { title: 'One Adviser', text: 'One adviser stays with your file from assessment to departure across all services' },
         ],
       },
       {
@@ -57,7 +57,7 @@ const pagesRaw: Page[] = [
           { title: 'Settle abroad permanently', meta: 'PR Visa & Skilled Migration', text: 'Points check, country comparison, expression of interest planning and application support, often with a Skills Assessment first.', href: '/services/pr-visa/' },
           { title: 'I have a job offer abroad', meta: 'Work Visa', text: 'Offer checks, sponsor verification, work permit and visa applications as part of our visa services for Indians moving for work.', href: '/services/work-visa/' },
           { title: 'I am a nurse and want to work overseas', meta: 'Nursing Careers', text: 'Eligibility, registration, language coaching, interviews and visa, country by country, with end-to-end visa support.', href: '/nursing-careers/' },
-          { title: 'I want an overseas job in my trade or profession', meta: 'Overseas Jobs', text: 'Match to employers we have verified under our MEA licence, with full overseas migration support.', href: '/overseas-jobs/' },
+          { title: 'I want an overseas job in my trade or profession', meta: 'Overseas Jobs', text: 'Recruitment for roles abroad under our MEA licence, with full overseas migration support.', href: '/overseas-jobs/' },
           { title: 'My spouse or children need to join me', meta: 'Dependent Visa', text: 'Relationship evidence, financial proof and dependant applications for spouses, partners and children.', href: '/services/dependent-visa/' },
           { title: 'I am visiting family or travelling on business', meta: 'Visitor Visa', text: 'Travel plan, funds evidence, invitation letters and appointment booking for tourism, family visits and business trips.', href: '/services/visitor-visa/' },
           { title: 'I am not sure', meta: 'Free Consultation', text: 'Book a free assessment, and an adviser will match you to one or two Mount Bell services that fit your profile.', href: '/free-immigration-assessment/' },
@@ -66,7 +66,7 @@ const pagesRaw: Page[] = [
       {
         type: 'links',
         h2: 'Our Immigration and Visa Services, Grouped by Goal',
-        intro: 'Every card below links to a full page with eligibility, documents, timelines and fees. All Mount Bell immigration services follow the same pattern: who it is for, what we do and how long it usually takes.',
+        intro: 'Every card below links to a full page with eligibility, documents and timelines. All Mount Bell immigration services follow the same pattern: who it is for, what we do and how long it usually takes.',
         items: [
           { title: 'PR Visa & Skilled Migration', meta: 'Settle Abroad · 8 to 18 months', text: 'For skilled professionals who want permanent residence abroad. Points check, country comparison, expression of interest planning and application support.', href: '/services/pr-visa/' },
           { title: 'Skills Assessment', meta: 'Settle Abroad · 1 to 4 months', text: 'For applicants whose occupation must be assessed before a PR or work visa. Choose the right assessing body, map duties and prepare reference letters.', href: '/services/skills-assessment/' },
@@ -76,7 +76,7 @@ const pagesRaw: Page[] = [
           { title: 'Dependent Visa', meta: 'Family & Travel · 1 to 6 months', text: 'For spouses, partners and children joining a family member abroad. Relationship evidence, financial proof and dependant applications.', href: '/services/dependent-visa/' },
           { title: 'Visitor Visa', meta: 'Family & Travel · 2 to 8 weeks', text: 'For family visits, business trips and short holidays. Travel plan, funds evidence, invitation letters and appointment booking.', href: '/services/visitor-visa/' },
           { title: 'Visa Documentation', meta: 'Support Services · 2 to 6 weeks', text: 'For anyone who wants their file checked before it reaches an embassy. Document checklists, attestation guidance, form review, medicals and interview prep.', href: '/services/visa-documentation/' },
-          { title: 'Language & Test Preparation', meta: 'Support Services · 4 to 12 weeks', text: 'For applicants who need IELTS, OET, PTE or German for a visa, registration or job. Classes at our Thrissur centre, mock tests and score planning.', href: '/services/language-test-preparation/' },
+          { title: 'Language & Test Preparation', meta: 'Support Services · 1 month IELTS, 45 days per German module', text: 'For applicants who need IELTS or German for a visa, registration or job. Online classes with flexible timing, mock tests and score planning.', href: '/services/language-test-preparation/' },
         ],
       },
       {
@@ -85,13 +85,13 @@ const pagesRaw: Page[] = [
         intro: 'Whichever of our immigration and visa services you choose, the same five stages apply, so you always know what comes next.',
         items: [
           { title: 'Free assessment (about 30 minutes)', text: 'An adviser reviews your education, work history, age, language level and goals.' },
-          { title: 'Written plan (within 2 working days)', text: 'Your route, documents list, timeline and fees, in writing.' },
+          { title: 'Written plan (within 2 working days)', text: 'Your route, documents list and timeline, in writing.' },
           { title: 'Preparation (2 weeks to several months)', text: 'Tests, skills assessment, documents and translations.' },
           { title: 'Application (1 to 4 weeks to lodge)', text: 'We check every form and document before submission.' },
-          { title: 'Decision and departure', text: 'Visa result, pre-departure briefing and a named contact after you arrive.' },
+          { title: 'Decision and departure', text: 'Visa result, pre-departure briefing and a contact after you arrive.' },
         ],
         after: [
-          'At every stage, our end-to-end visa support includes a named adviser on WhatsApp and phone, a full document check and an update whenever your case moves. Many applicants use two or three Mount Bell services together, and one adviser coordinates all of them.',
+          'At every stage, our end-to-end visa support includes one adviser on WhatsApp and phone, a full document check and an update whenever your case moves. Many applicants use two or three Mount Bell services together, and one adviser coordinates all of them.',
           '<a href="/how-it-works/">Read our full step-by-step process guide →</a>',
         ],
       },
@@ -135,14 +135,13 @@ const pagesRaw: Page[] = [
           'We believe in total transparency with no hidden surprises:',
         ],
         list: [
-          'Fees are charged in stages, and every stage is written down before you start',
-          'Third-party costs, such as test, assessment and visa fees, are listed separately',
+          'Third-party costs, such as test, assessment and visa fees, are separate from our service fee',
           'There is no fee for the first assessment on any of our overseas migration support routes',
           'A receipt is issued for every payment',
         ],
         after: [
-          'Prices vary by service and country, so each of the Mount Bell immigration services above shows its own fee structure on its page.',
-          '<a href="/fees/">View fee structure and refund policy →</a>',
+          'Prices vary by service and country.',
+          'Fees are explained and given in writing during your consultation.',
         ],
       },
       {
@@ -197,8 +196,8 @@ const pagesRaw: Page[] = [
         items: [
           { title: 'Kerala Branch Offices & Online', text: 'Offices in Thrissur and Kochi, plus online consultations across India' },
           { title: 'Transparent Points Estimates', text: 'Honest points estimates for permanent residency abroad before you pay anything' },
-          { title: 'One Dedicated Adviser', text: 'One adviser across your English test, skills assessment and PR application' },
-          { title: 'Written Staged Fees', text: 'Written fees and timelines at every stage with clear government and service costs' },
+          { title: 'One Adviser', text: 'One adviser across your English test, skills assessment and PR application' },
+          { title: 'Fees in Writing', text: 'Fees are explained and given in writing during your consultation.' },
         ],
       },
       {
@@ -244,7 +243,7 @@ const pagesRaw: Page[] = [
             'Professionals and tradespeople with a strong points score and a skills assessment in hand',
           ],
           [
-            '<a href="/countries/#canada">Canada</a>',
+            '<a href="/countries/canada/">Canada</a>',
             'Points-ranked federal system (Express Entry) plus provincial programmes',
             'IELTS, CELPIP or PTE Core for English; French adds points',
             'About 6 to 12 months after invitation',
@@ -279,8 +278,8 @@ const pagesRaw: Page[] = [
         intro: 'This is how the PR visa process usually runs with Mount Bell:',
         items: [
           { title: 'Free assessment (week 1)', text: 'Points estimate, occupation verification and country choice.' },
-          { title: 'Written plan (within 2 working days)', text: 'Your route, document requirements, expected timeline and staged fees.' },
-          { title: 'English test (1 to 3 months)', text: 'IELTS, PTE or CELPIP coaching aiming for the score that gives you the points you need.' },
+          { title: 'Written plan (within 2 working days)', text: 'Your route, document requirements, and expected timeline.' },
+          { title: 'English test (1 to 3 months)', text: 'IELTS, PTE or CELPIP, aiming for the score that gives you the points you need.' },
           { title: 'Skills assessment for PR (1 to 4 months)', text: 'Your qualification and work experience assessed by the right assessing authority.' },
           { title: 'Profile or expression of interest (1 to 2 weeks)', text: 'Submitted in SkillSelect or Express Entry with your points claimed accurately.' },
           { title: 'Invitation to apply (weeks to months)', text: 'Depends on your score and the country\'s periodic invitation rounds.' },
@@ -315,10 +314,9 @@ const pagesRaw: Page[] = [
         list: [
           'Government fees: visa application charges for you and each family member',
           'Third-party costs: English test, skills assessment, medicals, police certificates and translations',
-          'Mount Bell fee: charged in stages and written down before you start',
           'Timeline: plan for 8 to 18 months in total, and budget for each stage separately',
         ],
-        after: ['<a href="/fees/">See our full fee structure and refund terms →</a>'],
+        after: ['Fees are explained and given in writing during your consultation.'],
       },
       {
         type: 'prose',
@@ -357,7 +355,6 @@ const pagesRaw: Page[] = [
         h2: 'Who Lodges Your Application',
         body: [
           'Honest advice matters as much as a good points score. As PR visa consultants in Kerala, we explain who does what before you pay. Ask the same of any skilled migration consultants Kerala friends recommend to you.',
-          'Australian immigration assistance must come from a registered migration agent (MARA), and Canadian representation from a licensed consultant (CICC) or lawyer. Mount Bell assists with file compilation and coordinates with licensed representatives where required by destination regulations.',
           'We never promise a guaranteed invitation, sell job offers for points, or ask for cash-only payments. PR visa scams often promise fast grants or fake employer letters—always check the credentials before paying.',
           '<a href="/resources/avoid-visa-fraud/">Read our guide on how to spot PR visa scams →</a>',
         ],
@@ -371,7 +368,7 @@ const pagesRaw: Page[] = [
           { q: 'How long does a PR visa take from Kerala?', a: 'The full PR visa process takes most applicants 8 to 18 months from first assessment to grant. English tests and skills assessments take 2 to 7 months; the rest depends on invitation rounds and government processing.' },
           { q: 'What is the minimum score for points-based PR?', a: 'Each country sets its own pass mark (for example, 65 points for Australia), but meeting the minimum rarely leads to an invitation. Invitations usually go to applicants well above the pass mark, so we plan for a competitive score, not just the bare minimum.' },
           { q: 'Can I include my family in my PR application?', a: 'Yes. Your spouse and dependent children are usually included in the same application. Each family member needs medicals, police certificates where applicable, and identity documents.' },
-          { q: 'How much does a PR visa cost from India?', a: 'The cost of a PR visa for Indians depends on the country and family size. Budget for government fees, English tests, skills assessment, medicals and translations, plus our staged service fee. We give you a written estimate after your free assessment.' },
+          { q: 'How much does a PR visa cost from India?', a: 'The cost of a PR visa for Indians depends on the country and family size. Budget for government fees, English tests, skills assessment, medicals and translations, plus our service fee. Fees are explained and given in writing during your consultation.' },
         ],
       },
       contactBlock(
@@ -676,10 +673,9 @@ const pagesRaw: Page[] = [
         list: [
           'Embassy and appointment-centre fees: paid directly to them',
           'Third-party costs: translations, attestation, medicals and photos',
-          'Mount Bell fee: charged in stages, written down before you start and listed on our Fees page',
           'Timeline: 2 to 6 weeks to a submission-ready file',
         ],
-        after: ['<a href="/fees/">View our full fee schedule →</a>'],
+        after: ['Fees are explained and given in writing during your consultation.'],
       },
       {
         type: 'prose',
@@ -908,7 +904,7 @@ const pagesRaw: Page[] = [
         head: ['Country', 'Spouse Route', 'Work Rights & Conditions'],
         rows: [
           ['<a href="/countries/australia/">Australia</a>', 'Secondary applicant or Partner Visa', 'Family members usually apply together as secondary applicants; work rights included on most skilled visas'],
-          ['<a href="/countries/#canada">Canada</a>', 'Open work permit or dependant', 'Spouse work rights depend on main applicant holding TEER 0 or 1 high-skilled job'],
+          ['<a href="/countries/canada/">Canada</a>', 'Open work permit or dependant', 'Spouse work rights depend on main applicant holding TEER 0 or 1 high-skilled job'],
           ['<a href="/nursing-careers/">UK</a>', 'Dependant or Family Route', 'Dependants of skilled workers/nurses; partner visa with £29k minimum income for settled sponsors'],
           ['<a href="/countries/germany/">Germany</a>', 'Family reunification', 'For spouses and children of skilled workers, usually after residence permit and housing are secured; no German required initially'],
           ['<a href="/countries/malta/">Malta & Europe</a>', 'Family reunification', 'Possible after a period of stable residence and regular income proof'],
@@ -952,7 +948,7 @@ const pagesRaw: Page[] = [
         items: [
           { title: 'Free family check (week 1)', text: 'Your visa status, your family members and the best route.' },
           { title: 'Written plan (within 2 working days)', text: 'Required documents, official fees and expected dates.' },
-          { title: 'Evidence (2 to 4 weeks)', text: 'Marriage, birth and relationship documents, plus income and housing proof.' },
+          { title: 'Evidence (2 to 6 weeks)', text: 'Marriage, birth and relationship documents, plus income and housing proof.' },
           { title: 'Translations and attestation (1 to 3 weeks, if needed)', text: 'Certified translations and apostille/attestation of certificates.' },
           { title: 'Application and biometrics (1 to 3 weeks)', text: 'Each family member applies or is added to the main file.' },
           { title: 'Spouse visa interview (if requested)', text: 'Embassy interview practice session beforehand where required.' },
@@ -978,10 +974,10 @@ const pagesRaw: Page[] = [
         type: 'prose',
         h2: 'Cost, Timeline & Why Family Visas Are Refused',
         body: [
-          'Government fees are charged per family member, so a family of four pays four sets of fees. Third-party costs include translations, attestation, medicals and photos. Our Mount Bell service fee is charged in stages and written down before you start.',
+          'Government fees are charged per family member, so a family of four pays four sets of fees. Third-party costs include translations, attestation, medicals and photos. Fees are explained and given in writing during your consultation.',
           'Most dependent visa refusal decisions come from evidence gaps: little or no proof of a genuine relationship (especially for recent marriages), sponsor income below the required level, housing that is too small under local rules, missing consent from the other parent for a child, or name/date discrepancies across marriage and birth records. We read any earlier refusal letter with you and fix each reason before reapplying.',
         ],
-        after: ['<a href="/fees/">View our transparent fee structure →</a>'],
+        after: ['Fees are explained and given in writing during your consultation.'],
       },
       {
         type: 'prose',
@@ -1019,7 +1015,7 @@ const pagesRaw: Page[] = [
     crumb: 'Visitor visa',
     label: 'Service',
     title: 'Visitor Visa Consultants in Kerala | Mount Bell',
-    description: 'Visitor visa consultants in Kerala for tourist, business and Schengen visit visas, plus UK, US and Canada trips. Clear fees and timelines. Free check.',
+    description: 'Visitor visa consultants in Kerala for tourist, business and Schengen visit visas, plus UK, US and Canada trips. Free check.',
     h1: 'Visitor Visa Consultants in Kerala — Tourist, Business and Family Visit Visas',
     lede: 'Visitor visa consultants in Kerala should do more than fill in a form. They should tell you which visa fits your trip, what the embassy will look for and how early to apply. Mount Bell plans tourist, business and family trips to Europe, the UK, North America, Australia and the Gulf, from offices in Thrissur and Kochi. Most short-stay applications are decided within 2 to 6 weeks of the appointment, though queues can add months.',
     acts: { check: 'Plan my trip visa', wa: 'WhatsApp an adviser' },
@@ -1165,10 +1161,10 @@ const pagesRaw: Page[] = [
     path: '/services/language-test-preparation/',
     crumb: 'Language & test preparation',
     label: 'Service',
-    title: 'OET and IELTS Coaching in Thrissur | Mount Bell',
-    description: 'OET and IELTS coaching in Thrissur with mock tests, speaking practice and study plans, plus PTE coaching and German classes A1 to B2. Book a free level check.',
-    h1: 'OET and IELTS Coaching in Thrissur — OET, IELTS, PTE and German Classes',
-    lede: 'OET and IELTS coaching in Thrissur works best when it is tied to a clear goal: the score your nursing board, university or visa needs, and the date you need it by. Mount Bell coaches nurses, students and skilled workers for OET, IELTS, PTE and German exams at our Thrissur centre and online. Most learners reach their target score in 6 to 12 weeks of regular classes, depending on their starting level.',
+    title: 'Online IELTS and German Classes | Mount Bell',
+    description: 'Online IELTS and German classes from Mount Bell, Kerala: a 1 month IELTS course and German from A1 to B2 at 45 days per module. Book a free level check.',
+    h1: 'Online IELTS and German Classes for Work and Migration Abroad',
+    lede: 'Language coaching works best when it is tied to a clear goal: the score your nursing board, university or visa needs, and the date you need it by. Mount Bell teaches IELTS and German online, with flexible timing. IELTS is a 1 month course. German runs from A1 to B2, at 45 days per module.',
     acts: { check: 'Book a free level check', wa: 'WhatsApp a trainer' },
     blocks: [
       {
@@ -1176,31 +1172,39 @@ const pagesRaw: Page[] = [
         h2: 'Why Mount Bell Language Coaching',
         items: [
           { title: 'Licensed Recruiting Agent', text: `Licensed by the Ministry of External Affairs (${site.licence.number}) on eMigrate` },
-          { title: 'Classroom & Online Options', text: 'Coaching at our Thrissur centre, plus interactive online classes across Kerala' },
+          { title: 'Online Classes, Flexible Timing', text: 'Classes are online only, so you can learn from anywhere' },
           { title: 'Integrated With Your Visa Plan', text: 'Exam dates and preparation schedules coordinated directly with your migration paperwork' },
-          { title: 'Written Fees and Timelines', text: 'Transparent course fees and timelines provided in writing before you join' },
+          { title: 'Fees in Writing', text: 'Fees are explained and given in writing during your consultation.' },
+        ],
+      },
+      {
+        type: 'facts',
+        h2: 'Course Details',
+        rows: [
+          ['IELTS', '1 month course, online'],
+          ['German', 'Online, levels A1 to B2, 45 days per module'],
+          ['Timing', 'Flexible'],
+          ['Trainer', 'Akhila'],
         ],
       },
       {
         type: 'prose',
         h2: 'Key Facts at a Glance',
-        body: ['These figures shape the English test preparation we plan with you. Test fees change, so we confirm them when you book:'],
+        body: ['These figures shape the test preparation we plan with you. Test fees change, so we confirm them when you book:'],
         list: [
           'IELTS: about ₹17,000 for the Academic or General Training test, and ₹17,250 for IELTS for UKVI (May 2026)',
           'Computer-delivered IELTS: results usually available in 3 to 5 days',
-          'PTE Academic: ₹18,900 including GST, with results in about 48 hours',
-          'OET: four sub-tests scored from 0 to 500; OET grade B starts at 350, and results usually arrive within about 16 business days',
           'Test score validity: usually 2 years for immigration and professional registration purposes',
         ],
       },
       {
         type: 'checks',
         h2: 'Which Test Should You Take?',
-        intro: 'Good OET and IELTS coaching in Thrissur starts with the right test, and that depends on where you are going and why. We check the required score for your goal before you pay any exam fee:',
+        intro: 'Good preparation starts with the right test, and that depends on where you are going and why. We check the required score for your goal before you pay any exam fee:',
         items: [
-          { title: 'Nurses and doctors', text: 'OET is built around healthcare English and is accepted by nursing boards in the UK, Australia, Ireland and New Zealand.' },
-          { title: 'Students', text: 'IELTS Academic is accepted by most universities; PTE Academic is widely accepted in Australia and the UK.' },
-          { title: 'Skilled migration and work visas', text: 'IELTS General Training or PTE Core, depending on the country points rules.' },
+          { title: 'Nurses and doctors', text: 'Nursing boards in the UK, Australia, Ireland and New Zealand set their own accepted tests and scores. We check which ones your board accepts.' },
+          { title: 'Students', text: 'IELTS Academic is accepted by most universities.' },
+          { title: 'Skilled migration and work visas', text: 'IELTS General Training is accepted for many routes, depending on the country’s rules.' },
           { title: 'Germany', text: 'German at the CEFR level your job or recognition process needs, usually B1 or B2.' },
         ],
         after: [
@@ -1209,32 +1213,17 @@ const pagesRaw: Page[] = [
       },
       {
         type: 'checks',
-        h2: 'OET Classes for Healthcare Professionals',
-        intro: 'Our OET classes are built for nurses and doctors who use English every day at work but need to prove it in an exam setting:',
+        h2: 'IELTS Coaching',
+        intro: 'A 1 month online course covering the Academic and General Training tests:',
         items: [
-          { title: 'Listening and Reading', text: 'Consultation extracts, workplace notices and health articles with timed practice.' },
-          { title: 'Writing (the OET referral letter)', text: 'Written from complex patient case notes, with detailed feedback on every draft.' },
-          { title: 'Speaking role-play scenarios', text: 'Two full role-play scenarios with an expert trainer playing the patient or relative.' },
-          { title: 'OET mock tests', text: 'Full timed tests under real exam conditions, with grades for each sub-test.' },
-          { title: 'OET@Home guidance', text: 'Specialist advice for healthcare professionals who prefer to sit the test from home.' },
+          { title: 'IELTS Academic & General', text: 'All four skills (listening, reading, writing and speaking), marked essays, speaking practice and timed mock tests.' },
+          { title: 'IELTS Band Score Target Plans', text: 'A study plan from your current level to the band your goal needs in each skill.' },
         ],
-        after: ['Most OET classes run for 6 to 8 weeks. Nurses who miss one grade can plan an OET sub-test retake rather than sitting all four again.'],
       },
       {
         type: 'checks',
-        h2: 'IELTS & PTE Coaching',
-        intro: 'Comprehensive preparation covering Academic, General Training and computer-based test formats:',
-        items: [
-          { title: 'IELTS Academic & General', text: 'All four skills (listening, reading, writing and speaking), marked essays, recorded speaking answers, and full timed mock tests every two weeks.' },
-          { title: 'IELTS Band Score Target Plans', text: 'Structured roadmaps to move from your current level to Band 7 or higher in each sub-skill.' },
-          { title: 'PTE Academic & PTE Core', text: 'Fast-paced computer-based coaching for read aloud, repeat sentence, essay writing and dictation, with automated scoring analytics.' },
-        ],
-        after: ['Most IELTS classes run for 6 to 10 weeks; PTE coaching typically runs 4 to 6 weeks for students and skilled workers.'],
-      },
-      {
-        type: 'checks',
-        h2: 'German Language Classes Thrissur',
-        intro: 'Our German language classes Thrissur learners attend take you from the alphabet to exam level, step by step:',
+        h2: 'Online German Classes',
+        intro: 'From the alphabet to exam level, step by step, at 45 days per module:',
         items: [
           { title: 'A1 to B2 German', text: 'One CEFR level at a time, with regular assessments at the end of each module.' },
           { title: 'Goethe Exam Preparation', text: 'Targeted preparation for the Goethe-Zertifikat at A1, A2, B1 and B2 levels.' },
@@ -1242,32 +1231,32 @@ const pagesRaw: Page[] = [
           { title: 'Everyday and Clinical German', text: 'Speaking and listening practice tailored to hospital and workplace environments.' },
         ],
         after: [
-          'Each level usually takes 8 to 12 weeks of regular classes, so going from A1 to B2 takes about 8 to 12 months. Our German language classes Thrissur nurses join are planned alongside their recognition file, so both finish together.',
+          'Classes for nurses are planned alongside their recognition file, so both move together.',
           '<a href="/countries/germany/">Explore Germany migration pathways →</a>',
         ],
       },
       {
         type: 'steps',
         h2: 'How Our Coaching Works: 6 Steps',
-        intro: 'OET and IELTS coaching in Thrissur at Mount Bell follows a structured pathway for every learner:',
+        intro: 'Every learner follows the same online pathway:',
         items: [
-          { title: 'Free level check (day 1)', text: 'A short test of your four skills to determine your starting level and score gap.' },
-          { title: 'Personal study plan (within 2 working days)', text: 'Your target score, test date, and weekly timetable built around your shifts.' },
-          { title: 'Core classes (weeks 1 to 6)', text: 'Intensive skills training, exam strategies and marked practice assignments.' },
-          { title: 'Mock tests (weeks 4 to 8)', text: 'A full timed exam simulation every two weeks with individual score feedback.' },
-          { title: 'Final review (the week before the test)', text: 'Targeting weak areas, intensive speaking practice and test-day strategies.' },
-          { title: 'Test and results (2 days to 3 weeks)', text: 'Test sitting and results; if you miss your score, we plan a focused retake.' },
+          { title: 'Free level check', text: 'A short test of your skills to determine your starting level and score gap.' },
+          { title: 'Personal study plan', text: 'Your target score, test date and a weekly timetable built around your shifts.' },
+          { title: 'Online classes', text: 'IELTS over 1 month, or German at 45 days for each module from A1 to B2, with marked practice.' },
+          { title: 'Mock tests', text: 'Timed practice before the end of the IELTS month or of each German module, with individual feedback.' },
+          { title: 'Final review', text: 'Targeting weak areas, speaking practice and test-day strategies.' },
+          { title: 'Test and results', text: 'Test sitting and results; if you miss your score, we plan a focused retake.' },
         ],
       },
       {
         type: 'prose',
         h2: 'Classes for Working Nurses & Fees',
         body: [
-          'We understand healthcare shifts. Classes are planned around duty rosters where possible, with catch-up assignments if you miss a session. Focus is placed on referral letters and role-plays, the two areas where most grades are lost.',
-          'Course fees depend on the exam and course length, written down before you join. Exam fees are paid directly to the test provider. Quality preparation costs far less than a failed attempt, saving repeated test fees.',
+          'We understand healthcare shifts. Classes are online and planned around duty rosters where possible, with catch-up assignments if you miss a session.',
+          'Fees are explained and given in writing during your consultation. Exam fees are paid directly to the test provider.',
         ],
         after: [
-          '<a href="/fees/">View fee schedule →</a> &nbsp;·&nbsp; <a href="/free-immigration-assessment/">Book a free level check →</a>',
+          '<a href="/free-immigration-assessment/">Book a free level check →</a>',
         ],
       },
       {
@@ -1282,17 +1271,17 @@ const pagesRaw: Page[] = [
         type: 'faq',
         h2: 'Frequently Asked Questions',
         items: [
-          { q: 'What does OET and IELTS coaching in Thrissur at Mount Bell include?', a: 'It includes a free level check, a study plan for your target, classes in every skill, marked writing, speaking practice, mock tests and help booking your test.' },
-          { q: 'Which is better for nurses, OET or IELTS?', a: 'Many nurses find OET easier because its tasks use healthcare situations. IELTS is accepted more widely outside healthcare. Check the score your board accepts first; our advisers can explain the differences.' },
-          { q: 'How long does it take to prepare?', a: 'Most learners need 6 to 12 weeks of OET classes. If you are close to your target, 4 to 6 weeks may be enough.' },
-          { q: 'Do you offer online classes?', a: 'Yes. Online IELTS classes and OET sessions follow the same plan, with live sessions, marked homework and mock tests.' },
+          { q: 'What do Mount Bell language classes include?', a: 'They include a free level check, a study plan for your target, classes in every skill, marked writing, speaking practice, mock tests and help booking your test.' },
+          { q: 'Which is better for nurses, OET or IELTS?', a: 'Many nurses find OET easier because its tasks use healthcare situations. IELTS is accepted more widely outside healthcare. Check the score your board accepts first; our advisers can explain the differences. Our own English course is IELTS.' },
+          { q: 'How long does it take to prepare?', a: 'Our IELTS course runs for 1 month. German takes 45 days for each module, from A1 to B2.' },
+          { q: 'Do you offer online classes?', a: 'Yes. All our classes are online, with flexible timing.' },
           { q: 'What score do I need?', a: 'It depends on your goal. Nursing boards, universities and visa routes each set their own required score, and we confirm yours at the level check.' },
           { q: 'How long are test results valid?', a: 'Most authorities accept results for 2 years from the test date, so time your test to match your application.' },
         ],
       },
       contactBlock(
         'Book Your Free Level Check',
-        'Speak to Mount Bell about OET and IELTS coaching in Thrissur, or about PTE and German classes. Your first level check is free.',
+        'Speak to Mount Bell about online IELTS or German classes. Your first level check is free.',
         'Hi Mount Bell, I would like to book a free language level check.',
         'Book a free level check',
       ),
@@ -1323,6 +1312,7 @@ const pagesRaw: Page[] = [
           ['Cost', 'The free consultation has no charge and no obligation'],
           ['Length', '30 to 45 minutes for a career guidance call'],
           ['Format', 'Phone, video, or face-to-face at our Thrissur or Kochi office'],
+          ['Consultation hours', site.hours],
           ['Booking', 'A consultation slot is usually offered within 2 to 3 working days of your request'],
           ['After the call', 'A written assessment within 2 working days'],
           ['Who it suits', 'Nurses, tradespeople and engineers, families, students and graduates, and anyone planning PR'],
@@ -1438,8 +1428,8 @@ const pagesRaw: Page[] = [
         list: [
           'Video consultation: on your phone or laptop, from anywhere in India or abroad',
           'Phone call: the quickest option if you just want to talk to an adviser',
-          'Thrissur office consultation: face-to-face at our head office near Ashwini Junction',
-          'Kochi office consultation: face-to-face at Palarivattom, Edappally Road',
+          'Kochi office consultation: face-to-face at our main branch (head office) in Palarivattom, Edappally Road',
+          'Thrissur office consultation: face-to-face at our Thrissur branch near Ashwini Junction',
         ],
         after: [
           'An online immigration consultation is just as detailed as a face-to-face consultation, and many clients outside Thrissur and Kochi prefer it.',
@@ -1523,7 +1513,7 @@ const pagesRaw: Page[] = [
         ],
         after: [
           'Any firm worth trusting should answer every one of these in writing, and you can run a licence check on eMigrate before you pay.',
-          '<a href="/fees/">Fee structure &rarr;</a>',
+          'Fees are explained and given in writing during your consultation.',
         ],
       },
       {
@@ -1600,14 +1590,14 @@ const pagesRaw: Page[] = [
           'Prefer to talk to an adviser first? Call us and we can book your slot on the same call.',
         ],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
-          '<a href="/services/">All services &rarr;</a> &nbsp;·&nbsp; <a href="/fees/">Fees &rarr;</a>',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
+          '<a href="/services/">All services &rarr;</a> &nbsp;·&nbsp; Fees are explained and given in writing during your consultation.',
         ],
       },
     ],

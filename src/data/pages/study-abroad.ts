@@ -17,14 +17,14 @@ const contactBlock = (h2: string, text: string, waMsg: string): Block => ({
   h2,
   body: [text],
   list: [
-    'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-    'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+    'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+    'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
     'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
     '<a href="/free-immigration-assessment/">Book a free study abroad session &rarr;</a>',
   ],
   after: [
-    '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-    '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+    '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+    '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
   ],
 });
 
@@ -37,14 +37,14 @@ const pagesRaw: Page[] = [
     description: 'Study abroad consultants in Thrissur for courses abroad, university admission, student visas and education loan assistance. UK, Canada, Australia, Germany.',
     label: 'Study Abroad',
     h1: 'Study Abroad Consultants in Thrissur — Courses, Universities, Visas and Loans',
-    lede: 'Study abroad consultants in Thrissur should help you answer three questions before you apply: which course, which country, and how will you pay for it? Mount Bell has helped students study abroad from Kerala since our start as Mount Bell Global Studies, and we work with partner universities in 15+ countries. We handle course selection and university admission. We also arrange the student visa and help with loans, from offices in Thrissur and Kochi. Most students need 6 to 9 months from first meeting to flight.',
+    lede: 'Study abroad consultants in Thrissur should help you answer three questions before you apply: which course, which country, and how will you pay for it? Mount Bell has helped students study abroad from Kerala since our start as Mount Bell Global Studies. We handle course selection and university admission. We also arrange the student visa and help with loans, from offices in Thrissur and Kochi. Most students need 6 to 9 months from first meeting to flight.',
     acts: { check: 'Plan my study abroad', wa: 'Book a free call' },
     photo: { src: '/img/dest/kerala-wide.webp', alt: 'Mount Bell study abroad consultants Thrissur', w: 1400, h: 820 },
     wa: studyWa,
     blocks: [
       {
         type: 'note',
-        text: `Licensed by the Ministry of External Affairs as a recruiting agent: ${licence} (<a href="${site.licence.verifyUrl}" target="_blank" rel="noopener">verify on eMigrate</a>) &nbsp;·&nbsp; Partner universities in 15+ countries &nbsp;·&nbsp; Offices in Thrissur and Kochi, plus online counselling across India &nbsp;·&nbsp; Written fees and timelines before you start`,
+        text: `Licensed by the Ministry of External Affairs as a recruiting agent: ${licence} (<a href="${site.licence.verifyUrl}" target="_blank" rel="noopener">verify on eMigrate</a>) &nbsp;·&nbsp; Offices in Thrissur and Kochi, plus online counselling across India &nbsp;·&nbsp; Written fees and timelines before you start`,
       },
       {
         type: 'facts',
@@ -201,11 +201,10 @@ const pagesRaw: Page[] = [
           'Tuition fees: vary widely by country, course and university; Germany’s public universities charge little or none',
           'Living costs: set by each country’s visa rules, as shown in the Key Facts',
           'One-off costs: application fees, English test, visa fee, health cover and flights',
-          'Mount Bell fee: shown in writing before you start and listed on our Fees page',
         ],
         after: [
           'As study abroad consultants in Thrissur, we give you a full year-one budget before you apply, so there are no surprises at visa stage.',
-          '<a href="/fees/">Fee structure &rarr;</a>',
+          'Fees are explained and given in writing during your consultation.',
         ],
       },
       {
@@ -257,13 +256,6 @@ const pagesRaw: Page[] = [
       },
       {
         type: 'prose',
-        h2: 'Who Submits Your Visa Application',
-        body: [
-          'Some countries require visa applications to be lodged by a licensed representative when an adviser is paid. We tell you who prepares and who submits your file, with their licence details, before you pay any fee.',
-        ],
-      },
-      {
-        type: 'prose',
         h2: 'Example: How a Typical Student Plan Runs',
         intro: 'This is an illustrative example, not a client record.',
         body: [],
@@ -284,7 +276,7 @@ const pagesRaw: Page[] = [
         items: [
           { title: 'Kerala roots', text: 'Years of experience with Kerala students, from our roots as Mount Bell Global Studies.' },
           { title: 'Honest advice', text: 'Honest advice on courses abroad, even when it means a cheaper university or a later intake.' },
-          { title: 'Dedicated adviser', text: 'One adviser from shortlist to departure.' },
+          { title: 'One adviser', text: 'One adviser from shortlist to departure.' },
           { title: 'Accessible offices', text: 'Study abroad counselling in Kochi and Thrissur, or online anywhere in India.' },
           { title: 'Long-term pathways', text: 'Clear advice on work and PR options after your course.' },
         ],

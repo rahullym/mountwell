@@ -1,6 +1,8 @@
 // Single source of truth for business facts and homepage content.
 // Anything set to null is hidden on the live page until a verified value is supplied.
 
+const hours = 'Mon to Fri 9:30 AM to 5:00 PM, Saturday 9:30 AM to 2:00 PM';
+
 export const site = {
   name: 'Mount Bell',
   legalName: 'Mount Bell Global Studies',
@@ -15,8 +17,10 @@ export const site = {
     type: 'Recruiting Agent licence',
     number: 'B-1921/KER/PART/100/5/10348/2023',
     verifyUrl: 'https://emigrate.gov.in/',
+    contact: { display: '+91 92070 14777', tel: '+919207014777' },
   },
 
+  hours,
   phone: { display: '+91 92070 14777', tel: '+919207014777' },
   whatsapp: '919207014777',
   // Leads are always handed to WhatsApp. They are also POSTed as JSON here, which emails
@@ -37,15 +41,13 @@ export const site = {
     youtube: 'https://www.youtube.com/@MountBellGlobalStudies',
   },
 
-  // Countries the company operates in, as the client wants it presented.
-  presence: 'India and the UAE',
+  presence: 'Kochi and Thrissur, Kerala',
 
   // Kochi is listed first and is always the main branch: the MEA licence authorises the Kochi office.
-  // The UAE office is added here once the client sends its address.
   offices: [
     {
       city: 'Kochi',
-      label: 'Main branch',
+      label: 'Main branch (head office)',
       lines: ['Mathewsons Centre Point, 5th Floor', 'Metro Pillar No. 485, Edapally Road', 'Palarivattom P.O., Mamangalam', 'Kochi, Kerala 682025'],
       street: 'Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Edapally Road, Mamangalam',
       postalCode: '682025',
@@ -53,7 +55,7 @@ export const site = {
         { display: '+91 92070 14777', tel: '+919207014777' },
         { display: '+91 4842340500', tel: '+914842340500' },
       ],
-      hours: null as string | null,
+      hours,
       mapQuery: 'Mathewsons Centre Point, Metro Pillar No. 485, Edapally Road, Mamangalam, Kochi, Kerala 682025',
     },
     {
@@ -63,12 +65,12 @@ export const site = {
       street: 'Fair Trade Center, TUDA Road, Ashwini Junction',
       postalCode: '680022',
       phones: [{ display: '+91 487 222 1317', tel: '+914872221317' }],
-      hours: null as string | null,
+      hours,
       mapQuery: 'Fair Trade Center, TUDA Road, Ashwini Junction, Thrissur, Kerala 680022',
     },
   ],
 
-  areasServed: ['Thrissur', 'Ernakulam', 'Kozhikode', 'Kannur', 'Kollam', 'Kottayam', 'Malappuram', 'Palakkad', 'Thiruvananthapuram', 'Idukki', 'Alappuzha', 'Wayanad', 'Kasaragod', 'Pathanamthitta'],
+  areasServed: ['Thrissur', 'Ernakulam', 'Calicut', 'Kannur', 'Kollam', 'Kottayam', 'Malappuram', 'Palakkad', 'Trivandrum', 'Idukki', 'Alappuzha', 'Wayanad', 'Kasaragod', 'Pathanamthitta'],
 
   // name, role, years, credentials, languages, photo (path in /public)
   team: [] as { name: string; role: string; years: string; credentials: string; languages: string; photo: string }[],
@@ -104,7 +106,7 @@ export const countries: {
     ],
   },
   {
-    name: 'Canada', code: 'CA', airport: 'YYZ', href: '/countries/#canada', goals: ['pr'],
+    name: 'Canada', code: 'CA', airport: 'YYZ', href: '/countries/canada/', goals: ['pr'],
     text: 'Permanent residence pathways for skilled workers through federal and provincial programmes. We check your profile against current draw scores before you spend on tests or credential evaluation.',
     programmes: [{ label: 'Migration and PR' }],
   },
@@ -207,7 +209,7 @@ export const services = [
   { name: 'Visa Documentation', href: '/services/visa-documentation/', text: 'Checklists, forms, medicals, appointments and interview preparation, checked before anything goes to an authority.' },
   { name: 'Nursing Careers', href: '/nursing-careers/', text: 'Registration, language exams and placement for nurses in Australia, Germany, Malta, the Maldives and Denmark.' },
   { name: 'Overseas Jobs', href: '/overseas-jobs/', text: 'Recruitment for verified employers under our government licence. You see the employer, salary and contract in writing first.' },
-  { name: 'Language & Test Preparation', href: '/services/language-test-preparation/', text: 'OET, IELTS, PTE coaching and German classes A1 to B2 in Thrissur and online.' },
+  { name: 'Language & Test Preparation', href: '/services/language-test-preparation/', text: 'Online IELTS preparation and German classes from A1 to B2, with flexible timing.' },
   { name: 'Free Immigration Consultation', href: '/free-immigration-assessment/', text: 'A one-to-one review of your profile against current rules: where you qualify, the route, the cost and the timeline.' },
 ];
 
@@ -219,7 +221,7 @@ export const homeServices: { name: string; text: string; href?: string }[] = [
   { name: 'Visa Documentation', href: '/services/visa-documentation/', text: 'Checklists, forms, medicals, appointments and embassy interview preparation from visa consultants in Kerala who file these applications every week.' },
   { name: 'Dependent and Family Visa', href: '/services/dependent-visa/', text: 'Spouse and children visas planned with your main application, so your family can join you without avoidable delays or a second round of paperwork.' },
   { name: 'Visitor Visa', href: '/services/visitor-visa/', text: 'Tourist and business visit visas with a full document check before you apply, to reduce the risk of a refusal on your record.' },
-  { name: 'Language and Test Preparation', href: '/services/language-test-preparation/', text: 'OET, IELTS, PTE coaching and German classes A1 to B2 from our Thrissur centre and online, planned so that your exam date and your application move together.' },
+  { name: 'Language and Test Preparation', href: '/services/language-test-preparation/', text: 'Online IELTS preparation and German classes from A1 to B2, planned so that your exam date and your application move together.' },
   { name: 'Study Abroad', href: '/study-abroad/', text: 'One focused service for students who want a course that leads to work rights and a realistic route to a job after graduation.' },
 ];
 
@@ -236,7 +238,7 @@ export const nursing = [
 // Online language training, run as Mount Bell's own educational service. German and Danish lead
 // because they feed the overseas employment programmes. `native` is the language's own name.
 export const training: { id: string; name: string; native?: string; text: string; links?: { label: string; href: string }[] }[] = [
-  { id: 'german', name: 'German', native: 'Deutsch', text: 'For nurses, Ausbildung trainees and Opportunity Card applicants preparing for work in Germany.', links: [
+  { id: 'german', name: 'German', native: 'Deutsch', text: 'For nurses, Ausbildung trainees and Opportunity Card applicants preparing for work in Germany. Online, levels A1 to B2, 45 days per module. Trainer: Akhila.', links: [
     { label: 'Nurses in Germany', href: '/nursing-careers/germany/' },
     { label: 'Ausbildung', href: '/countries/germany/ausbildung/' },
     { label: 'Opportunity Card', href: '/countries/germany/opportunity-card/' },
@@ -244,21 +246,20 @@ export const training: { id: string; name: string; native?: string; text: string
   { id: 'danish', name: 'Danish', native: 'Dansk', text: 'For nurses and dentists working towards Danish authorisation and a job in Denmark.', links: [
     { label: 'Nurses in Denmark', href: '/nursing-careers/denmark/' },
   ] },
-  { id: 'ielts', name: 'IELTS preparation', text: 'An English test accepted for skilled migration and professional registration.' },
-  { id: 'oet', name: 'OET preparation', text: 'The English test built for nurses and other healthcare professionals.' },
+  { id: 'ielts', name: 'IELTS preparation', text: 'An English test accepted for skilled migration and professional registration. 1 month course, online. Trainer: Akhila.' },
   { id: 'english', name: 'English language and crash courses', text: 'General English, and short intensive courses when you need to prepare quickly.' },
 ];
 
 export const supportChips = [
   'Skills assessment', 'Credential recognition (AHPRA, Anerkennung, Malta registration)',
-  'IELTS, OET, PTE and German training', 'Documentation', 'Pre-departure and post-landing support',
+  'Online IELTS and German training', 'Documentation', 'Pre-departure and post-landing support',
 ];
 
 export const steps = [
   { title: 'Free profile and eligibility assessment', text: 'We review your age, education, experience and language level, and tell you plainly where you qualify.' },
   { title: 'Country and programme matching', text: 'You get a shortlist of realistic options with costs and requirements side by side.' },
   { title: 'Documents, skills assessment and credential recognition', text: 'Every paper is prepared and checked before it reaches an authority.' },
-  { title: 'Language and exam preparation', text: 'OET, IELTS, PTE or German coaching runs alongside your file.' },
+  { title: 'Language and exam preparation', text: 'Online IELTS or German classes run alongside your file.' },
   { title: 'Visa filing or employer matching', text: 'We lodge the application or introduce you to verified employers, depending on the route.' },
   { title: 'Pre-departure and post-landing support', text: 'Travel, accommodation and first-week guidance, so you are not alone on arrival.' },
 ];
@@ -267,9 +268,9 @@ export const reasons = [
   { title: 'Licensed and registered', text: 'We hold a Recruiting Agent licence from the Ministry of External Affairs and print the number on every page, so you can check it yourself.' },
   { title: 'Honest eligibility advice', text: 'If you do not qualify, we say so at the first meeting. We never promise a job or a visa to win a client.' },
   { title: 'Healthcare and skilled-trade specialists', text: 'Our programmes are built around nurses, therapists, technicians and tradespeople, not general student admissions.' },
-  { title: 'In-house language support', text: 'OET, IELTS, PTE and German preparation is arranged by the same team that handles your file.' },
-  { title: 'Face-to-face offices', text: 'Unlike an online-only overseas consultancy in Kerala, we let you meet your consultant in Kochi or Thrissur and bring your family along.' },
-  { title: 'Transparent Fees', text: 'Our immigration services in Kerala are priced per programme. Before you pay anything, you get a written fee schedule showing our service fee, what it includes, the government and exam charges paid separately, and the refund terms. No hidden charges.' },
+  { title: 'Online language training (German A1-B2, IELTS)', text: 'Online classes with flexible timing: German from A1 to B2 at 45 days per module, and a 1 month IELTS course.' },
+  { title: 'Face-to-face offices', text: 'Meet your consultant in Kochi or Thrissur and bring your family along.' },
+  { title: 'Transparent Fees', text: 'Our immigration services in Kerala are priced per programme. Fees are explained and given in writing during your consultation.' },
 ];
 
 // Client reviews carried over from the current mountbell.com site.
@@ -298,7 +299,7 @@ export const faqs: { q: string; a: string; href?: string; link?: string }[] = [
   },
   {
     q: 'How much does it cost to work with Mount Bell?',
-    a: 'The cost depends on the country and the programme. Your first consultation is free. Before you pay, you receive a written fee schedule showing our service fee, what it includes, and the government, exam and assessment charges paid separately.',
+    a: 'The cost depends on the country and the programme. Your first consultation is free. Fees are explained and given in writing during your consultation.',
     href: '/fees/', link: 'How our fees work',
   },
   {
@@ -377,7 +378,7 @@ export const menu: { label: string; href: string; id: string; items?: { label: s
   { label: 'About', id: 'about', href: '/about-us/', items: [
     { label: 'About Mount Bell', href: '/about-us/' },
     { label: 'Our team', href: '/about-us/team/' },
-    { label: 'Licences and accreditations', href: '/about-us/licences/' },
+    { label: 'Licence', href: '/about-us/licences/' },
     { label: 'How it works', href: '/how-it-works/' },
     { label: 'Fees', href: '/fees/' },
   ] },
