@@ -37,7 +37,7 @@ const { mode, questions, pass, max, toolName } = Astro.props;
     <div class="meter"><b data-bar></b><i style={`left:${(pass / max) * 100}%`}></i></div>
     <p class="verdict" data-verdict></p>
     <p data-detail></p>
-    <a class="btn btn-light btn-block" data-wa-score target="_blank" rel="noopener" href="#"><Icon name="whatsapp" size={20} /> Send my score to a consultant</a>
+    <a class="btn btn-light btn-block" data-wa-score target="_blank" rel="noopener" href={`https://wa.me/${site.whatsapp}`}><Icon name="whatsapp" size={20} /> Send my score to a consultant</a>
     <a class="btn btn-ghost btn-block" style="border-color:rgba(255,255,255,.28);color:#fff" href="/free-immigration-assessment/" aria-haspopup="dialog" data-open-eligibility>Book a free consultation</a>
   </aside>
 </div>

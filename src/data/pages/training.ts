@@ -4,11 +4,11 @@ import { training as courses } from '../site';
 export const training: Page[] = [
   {
     path: '/training/', crumb: 'Training',
-    title: 'Online Language Training | German, Danish, IELTS, OET | Mount Bell',
-    description: 'Online language training from Mount Bell: German, Danish, IELTS, OET and English courses for people preparing to work or migrate abroad.',
+    title: 'Online Language Training | German, Danish, IELTS | Mount Bell',
+    description: 'Online language training from Mount Bell: German, Danish, IELTS and English courses for people preparing to work or migrate abroad.',
     label: 'Training',
     h1: 'Online Language Training',
-    lede: 'German, Danish, IELTS, OET and English courses, taught online. Mount Bell runs its language training as a dedicated educational service alongside its migration and recruitment work.',
+    lede: 'German, Danish, IELTS and English courses, taught online with flexible timing. Mount Bell runs its language training as an educational service alongside its migration and recruitment work.',
     wa: 'Hi Mount Bell, I would like to know about your language training courses.',
     blocks: [
       { type: 'prose', h2: 'Why we train as well as recruit', body: [
@@ -26,8 +26,11 @@ export const training: Page[] = [
         ['<a href="/countries/australia/">Australia</a>', 'English test such as IELTS or OET', 'Skilled migration applicants and nurses registering with AHPRA.'],
         ['<a href="/countries/malta/">Malta</a> and the Maldives', 'English', 'Both work in English.'],
       ], note: 'Required levels and accepted tests are set by each country’s authorities and change. We confirm the current requirement during your assessment.' },
-      { type: 'prose', h2: 'Batches, duration and fees', body: [
-        'Course dates, duration and fees depend on the language and your starting level. Send an enquiry or message us on WhatsApp and we will share the current schedule and the fee in writing.',
+      { type: 'facts', h2: 'Batches and duration', rows: [
+        ['German', 'Levels A1 to B2, 45 days per module'],
+        ['IELTS', '1 month course'],
+        ['Format', 'Online only, with flexible timing'],
+        ['Trainer', 'Akhila'],
       ] },
       { type: 'form', h2: 'Ask about a course' },
     ],

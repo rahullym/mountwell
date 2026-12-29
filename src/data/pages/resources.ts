@@ -8,16 +8,17 @@ export const resources: Page[] = [
     title: 'Free Immigration Calculators | Mount Bell',
     description: 'Free immigration calculators from Mount Bell: an eligibility calculator, the Australia PR points calculator and the Germany Opportunity Card points calculator.',
     h1: 'Free Immigration Calculators',
-    lede: 'Three tools you can use without giving a name or a phone number. Each takes about two minutes and follows the published rules.',
+    lede: 'Three free tools. Each takes about two minutes and follows the published rules.',
     blocks: [
       { type: 'links', items: [
-        { title: 'Immigration eligibility calculator', meta: 'All countries', text: 'Answer five questions about your profession, age, qualification and languages, and see which routes are worth discussing.', href: '/tools/immigration-eligibility-checker/' },
+        { title: 'Immigration eligibility calculator', meta: 'All countries', text: 'Answer six questions about your profession, age, qualification and languages, and see which routes are worth discussing.', href: '/tools/immigration-eligibility-checker/' },
         { title: 'Australia PR points calculator', meta: 'Pass mark 65', text: 'Score yourself on the Australian points test for the 189, 190 and 491 visas.', href: '/tools/australia-pr-points-calculator/' },
         { title: 'Germany Opportunity Card points calculator', meta: '6 points needed', text: 'Check the basic requirements and count your Chancenkarte points.', href: '/tools/opportunity-card-points-calculator/' },
       ] },
       { type: 'note', text: 'These tools give an indication only. They are not legal advice, and the decision always rests with the government concerned. Have your result checked in a <a href="/free-immigration-assessment/">free consultation</a> before you spend on exams or assessments.' },
     ],
     related: ['/countries/', '/services/pr-visa/'],
+    cta: false, // the consultation pop-up is the one form on this page
   },
   {
     path: '/resources/', crumb: 'Resources', wide: true,
@@ -28,7 +29,7 @@ export const resources: Page[] = [
     blocks: [
       { type: 'links', h2: 'Start with these', items: [
         { title: 'How to identify fake immigration agents', meta: 'Guide', text: 'Eight checks to run before you pay anyone, starting with the eMigrate licence search.', href: '/resources/avoid-visa-fraud/' },
-        { title: 'Immigration FAQs', meta: 'Index', text: 'Common questions, each linked to the page that answers it in full.', href: '/resources/faqs/' },
+        { title: 'Immigration FAQs', meta: 'Answers', text: 'Short answers to common questions, with links to the full guides.', href: '/resources/faqs/' },
       ] },
       { type: 'links', h2: 'Guides by route', items: [
         { title: 'Australia PR and skilled migration', meta: 'PR', text: 'The 189, 190 and 491 visas, the points test and the skills assessment.', href: '/countries/australia/' },
@@ -46,33 +47,35 @@ export const resources: Page[] = [
     title: 'Immigration FAQs | Questions on PR, Work Visas and Fees',
     description: 'Immigration FAQs from Kerala applicants on PR, work visas, nursing abroad, fees and fraud. Each question links to the page that answers it in full.',
     h1: 'Immigration FAQs',
-    lede: 'An index of the questions we are asked most. Each one links to the page where it is answered properly, so nothing here is out of date.',
+    lede: 'Short answers to the questions we are asked most, with links to the full guides.',
     blocks: [
-      { type: 'links', h2: 'Choosing a country and a route', items: [
-        { title: 'Which country is best for me to migrate to?', text: 'Eight destinations compared by route, language and who they suit.', href: '/countries/' },
-        { title: 'Should I apply for PR or a work visa?', text: 'How points-tested PR differs from an employer-sponsored move.', href: '/services/pr-visa/' },
-        { title: 'Which routes am I eligible for?', text: 'A two-minute calculator that lists the routes matching your profile.', href: '/tools/immigration-eligibility-checker/' },
+      { type: 'faq', h2: 'Choosing a country and a route', items: [
+        { q: 'Which country is best for me to migrate to?', a: 'It depends on your occupation, age, language level and whether you want permanent residence or a work contract. Australia and Canada suit points-tested PR, Germany suits people ready to learn German, and Malta works in English. <a href="/countries/">Compare countries</a>.' },
+        { q: 'Should I apply for PR or a work visa?', a: 'Points-tested PR needs no employer but is competitive and takes longer. A work visa needs a job offer first and is tied to that job. <a href="/services/pr-visa/">PR visa</a> and <a href="/services/work-visa/">work visa</a> explain both.' },
+        { q: 'Which routes am I eligible for?', a: 'The <a href="/tools/immigration-eligibility-checker/">eligibility calculator</a> asks six questions and lists the routes matching your profile. It gives an indication only, so have the result checked in a free consultation.' },
       ] },
-      { type: 'links', h2: 'Australia and Germany', items: [
-        { title: 'How many points do I need for Australia PR?', text: 'The 65-point pass mark and why invitations often need more.', href: '/countries/australia/' },
-        { title: 'What is the difference between the 189, 190 and 491 visas?', text: 'The three points-tested visas side by side.', href: '/countries/australia/' },
-        { title: 'Can I go to Germany without a job offer?', text: 'The Opportunity Card and its six-point test.', href: '/countries/germany/opportunity-card/' },
-        { title: 'How much German do I need?', text: 'The level expected for each German route.', href: '/countries/germany/' },
-        { title: 'Is Ausbildung in Germany free?', text: 'What the training allowance covers and what you still pay for.', href: '/countries/germany/ausbildung/' },
+      { type: 'faq', h2: 'Australia and Germany', items: [
+        { q: 'How many points do I need for Australia PR?', a: 'The pass mark is 65 points. Invitations go to the highest-ranked candidates, so the score needed in practice is often higher. <a href="/tools/australia-pr-points-calculator/">Count your points</a>.' },
+        { q: 'What is the difference between the 189, 190 and 491 visas?', a: 'The 189 is permanent residence with no sponsor. The 190 is permanent residence with state nomination and adds 5 points. The 491 is a five-year regional visa that adds 15 points and can lead to PR. <a href="/countries/australia/">Australia guide</a>.' },
+        { q: 'Can I go to Germany without a job offer?', a: 'Yes, with the Opportunity Card, which lets you look for work there for up to a year. You need a fully recognised qualification or at least six points. <a href="/countries/germany/opportunity-card/">Opportunity Card</a>.' },
+        { q: 'How much German do I need?', a: 'Usually B2 for full recognition in healthcare, B1 for Ausbildung, and A1 German or B2 English for the Opportunity Card. Our German classes are online, from A1 to B2, at 45 days per module. <a href="/training/#german">German classes</a>.' },
+        { q: 'Is Ausbildung in Germany free?', a: 'There is no tuition fee and you are paid a training allowance. You still pay for German classes and exams, the visa, travel and your first living costs. <a href="/countries/germany/ausbildung/">Ausbildung guide</a>.' },
       ] },
-      { type: 'links', h2: 'Nurses', items: [
-        { title: 'Which countries can nurses from Kerala work in?', text: 'Australia, Germany, Malta, the Maldives and Denmark compared.', href: '/nursing-careers/' },
-        { title: 'Can GNM nurses work abroad?', text: 'How regulators treat diploma and degree nurses.', href: '/nursing-careers/' },
-        { title: 'What is the Malta bridging programme?', text: 'The adaptation route for nurses trained outside the EU.', href: '/nursing-careers/malta/' },
-        { title: 'Can I work as a nurse in Germany with English only?', text: 'Why German is required, and the English-speaking alternatives.', href: '/nursing-careers/germany/' },
+      { type: 'faq', h2: 'Nurses', items: [
+        { q: 'Which countries can nurses from Kerala work in?', a: 'We guide nurses towards Australia, Germany, Malta, the Maldives and the UK. New applications to Denmark from nurses trained outside the EU are paused until 31 December 2026. <a href="/nursing-careers/">Nursing careers abroad</a>.' },
+        { q: 'Can GNM nurses work abroad?', a: 'Yes, in several countries, though some regulators ask for extra experience or an adaptation course. BSc nurses are accepted more widely. <a href="/nursing-careers/">Compare countries for nurses</a>.' },
+        { q: 'What is the Malta bridging programme?', a: 'A short adaptation programme for nurses trained outside the EU. It covers local law, patient safety and supervised clinical work, and leads to full registration. <a href="/nursing-careers/malta/">Nurses in Malta</a>.' },
+        { q: 'Can I work as a nurse in Germany with English only?', a: 'No. Nurses need German, usually B1 to apply and B2 for full recognition. Malta and the Maldives work in English. <a href="/nursing-careers/germany/">Nurses in Germany</a>.' },
       ] },
-      { type: 'links', h2: 'Fees, documents and safety', items: [
-        { title: 'How much does immigration consulting cost?', text: 'How our fee is built, what is paid to others and when.', href: '/fees/' },
-        { title: 'What documents do I need for a visa?', text: 'The documents most applicants need and how we check them.', href: '/services/visa-documentation/' },
-        { title: 'How long does the process take?', text: 'The six stages and why timelines differ by route.', href: '/how-it-works/' },
-        { title: 'How do I know an agent is genuine and licensed?', text: 'Eight checks, starting with eMigrate.', href: '/resources/avoid-visa-fraud/' },
-        { title: 'Is Mount Bell licensed?', text: 'Our MEA licence number and how to verify it.', href: '/about-us/licences/' },
-        { title: 'Is the first consultation free?', text: 'Yes. Book it here, in Thrissur, Kochi or online.', href: '/free-immigration-assessment/' },
+      { type: 'faq', h2: 'Fees, documents and offices', items: [
+        { q: 'How much does immigration consulting cost?', a: 'It depends on the country and the programme. Fees are explained and given in writing during your consultation. The first consultation is free.' },
+        { q: 'What documents do I need for a visa?', a: 'Usually your passport, education certificates, experience letters, language test result and police clearance, plus anything the embassy asks for. <a href="/services/visa-documentation/">Visa documentation</a>.' },
+        { q: 'How long does the process take?', a: 'It depends on the route, because employers, regulators and visa offices each set their own pace. You receive a written estimate for your route after your assessment. <a href="/how-it-works/">How it works</a>.' },
+        { q: 'How do I know an agent is genuine and licensed?', a: 'Search the recruiting agent licence number on the government’s eMigrate portal and check that the name and address match. <a href="/resources/avoid-visa-fraud/">Eight checks before you pay</a>.' },
+        { q: 'Is Mount Bell licensed?', a: `Yes. ${site.legalName} holds licence No. ${site.licence.number} from the ${site.licence.authority}. <a href="/about-us/licences/">Verify it on eMigrate</a>.` },
+        { q: 'Where are your offices and when are they open?', a: `Kochi is our main branch (head office) and Thrissur is a branch. Both are open ${site.hours}. <a href="/contact-us/">Addresses and phone numbers</a>.` },
+        { q: 'Are your language classes online?', a: 'Yes. All classes are online with flexible timing: German from A1 to B2 at 45 days per module, and a 1 month IELTS course. <a href="/training/">Language training</a>.' },
+        { q: 'Is the first consultation free?', a: 'Yes, in Kochi, in Thrissur, by phone or by video call. <a href="/free-immigration-assessment/">Book a free consultation</a>.' },
       ] },
     ],
   },
@@ -102,7 +105,7 @@ export const resources: Page[] = [
         { title: 'Pressure to decide today', text: '“Only two seats left” is a sales tactic. A real vacancy survives you taking a day to check the licence.' },
       ] },
       { type: 'prose', h2: 'If something has already gone wrong', body: ['Act quickly, keep every receipt and message, and report it.'], list: [
-        'Complain to the Protector of Emigrants. Kerala has offices in Kochi and Thiruvananthapuram.',
+        'Complain to the Protector of Emigrants. Kerala has offices in Kochi and Trivandrum.',
         'Call the Pravasi Bharatiya Sahayata Kendra helpline of the Ministry of External Affairs on 1800 11 3090 (toll free in India).',
         'File a complaint at your local police station, with copies of payments and chats.',
         'If you are already abroad, contact the nearest Indian embassy or consulate.',

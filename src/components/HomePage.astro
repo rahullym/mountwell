@@ -70,7 +70,7 @@ const videoSchema = site.heroVideoId
         <h2 class="h2">Mount Bell – Trusted Immigration and Overseas Migration Consultants, Established in 2017</h2>
         <p class="who-lead">Established in {site.foundedYear}, Mount Bell is an immigration and overseas recruitment consultancy with a presence in {site.presence}. We help professionals move to Australia, Canada, Germany, Denmark, Malta, the Maldives, the Netherlands and other European countries through skilled migration, work visa and overseas job programmes.</p>
         <p class="muted">Our main branch is in Kochi, with a second branch in Thrissur, and we recruit for overseas employers under licence {site.licence.number}, issued to {site.legalName}. Our team specialises in healthcare, skilled trades, IT and teaching.</p>
-        <p class="muted">Every client gets a named consultant, a straight answer about what is possible and fees in writing before any payment. That is why families comparing overseas immigration consultants in Kerala recommend us to relatives who want to migrate abroad from Kerala.</p>
+        <p class="muted">One adviser handles your file and gives you a straight answer about what is possible. Fees are explained and given in writing during your consultation. That is why families comparing overseas immigration consultants in Kerala recommend us to relatives who want to migrate abroad from Kerala.</p>
         <dl class="who-facts">
           {site.foundedYear && <div><dt>Established</dt><dd>{site.foundedYear}</dd></div>}
           <div><dt>Main branch</dt><dd>Kochi</dd></div>
@@ -306,8 +306,8 @@ const videoSchema = site.heroVideoId
           <p class="muted">{reasons[5].text}</p>
         </div>
         <div class="experts" data-reveal>
-          <h3 class="h3">Meet Our Experts</h3>
-          <p class="muted">Our immigration experts in Kerala each handle named files and speak Malayalam and English. See their roles, years of experience and credentials on the Our Team page.</p>
+          <h3 class="h3">Our Team</h3>
+          <p class="muted">One adviser handles your file from the first meeting to the day you travel, in Malayalam or English.</p>
           {site.team.length > 0 && (
             <ul class="expert-grid">
               {site.team.map((m) => (

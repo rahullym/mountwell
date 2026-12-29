@@ -120,32 +120,32 @@ export const countries: Page[] = [
       {
         type: 'prose',
         h3: 'Netherlands',
+        id: 'netherlands',
         body: [],
         list: [
           'Route: highly skilled migrant permit through a recognised sponsor',
           'Language: English in most professional jobs',
           'Best for: IT, engineering and technical professionals with a salary offer',
         ],
-        after: ['<a href="/countries/#netherlands">Netherlands overview &rarr;</a>'],
       },
       {
         type: 'prose',
         h3: 'Poland and Eastern Europe',
+        id: 'europe',
         body: [],
         list: [
           'Route: job-based permit in Poland, Latvia, Lithuania or Bulgaria',
           'Best for: welders, fitters, drivers and factory workers',
         ],
-        after: ['<a href="/countries/#europe">Eastern Europe overview &rarr;</a>'],
       },
       {
         type: 'prose',
         h3: 'Denmark',
+        id: 'denmark',
         body: [],
         list: [
           'Route: shortage-list and salary schemes; nurse recruitment from outside the EU is paused until 31 December 2026',
         ],
-        after: ['<a href="/countries/#denmark">Denmark overview &rarr;</a>'],
       },
       {
         type: 'prose',
@@ -159,12 +159,13 @@ export const countries: Page[] = [
       {
         type: 'prose',
         h3: 'Maldives',
+        id: 'maldives',
         body: [],
         list: [
           'Route: fixed-term contracts in healthcare, hospitality and technical roles, close to Kerala',
         ],
         after: [
-          '<a href="/countries/#maldives">Maldives overview &rarr;</a> &nbsp;·&nbsp; <a href="/nursing-careers/">Nursing Careers &rarr;</a>',
+          '<a href="/nursing-careers/">Nursing Careers &rarr;</a>',
         ],
       },
       {
@@ -178,7 +179,7 @@ export const countries: Page[] = [
           '<strong>Allied health professionals:</strong> Australia, Germany and Malta, each with its own registration process',
           '<strong>Family-friendly countries:</strong> Australia and Canada, where spouses and children usually get full rights from the start',
           '<strong>Cheapest country to migrate:</strong> Poland or Malta, where the employer often covers the permit',
-          '<strong>Fastest migration route:</strong> a job-based permit in Malta or Poland, often 3 to 5 months',
+          '<strong>Fastest migration route:</strong> a job-based permit in Malta or Poland, often 2 to 5 months',
           '<strong>Australia vs Canada:</strong> Australia suits strong points scorers with an assessed occupation; Canada suits younger applicants with high English scores',
         ],
         after: [
@@ -211,7 +212,7 @@ export const countries: Page[] = [
           'Lowest: Malta, Poland and other employer-led routes, where the employer often pays the permit',
           'Also plan for: flights, the first months’ rent, and the cost of living abroad until your first salary',
         ],
-        after: ['<a href="/fees/">Fee structure &rarr;</a>'],
+        after: ['Fees are explained and given in writing during your consultation.'],
       },
       {
         type: 'prose',
@@ -224,7 +225,7 @@ export const countries: Page[] = [
           'English at work, local language for life: the Netherlands, Denmark and Poland',
         ],
         after: [
-          'Our language classes in Thrissur are built around these targets.',
+          'Our online language classes are built around these targets: German from A1 to B2 at 45 days per module, and a 1 month IELTS course.',
           '<a href="/services/language-test-preparation/">Language classes &rarr;</a>',
         ],
       },
@@ -315,14 +316,14 @@ export const countries: Page[] = [
           'Speak to Mount Bell about the best countries to migrate from India for your profile. The first assessment is free.',
         ],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -357,7 +358,6 @@ export const countries: Page[] = [
         { title: 'English test', text: 'A target score, coaching and a test date that fits the rest of the file.' },
         { title: 'Expression of interest', text: 'Lodged in SkillSelect, with state nomination applications where they improve your position.' },
         { title: 'Invitation and visa', text: 'A complete application lodged within the invitation deadline.' },
-        { title: 'Pre-departure', text: 'Briefing on arrival, registration to work in your profession and your first weeks.' },
       ] },
       { type: 'links', h2: 'Australia by profession', items: [
         { title: 'Nurses', text: 'NMBA and AHPRA registration, ANMAC assessment and the visa options for registered nurses.', href: '/nursing-careers/australia/' },
@@ -396,7 +396,7 @@ export const countries: Page[] = [
         'Ausbildung: usually B1 before you start, because the vocational school teaches in German.',
         'Healthcare professions: usually B2 for full recognition.',
         'Technical trades and drivers: set by the employer, with basic German expected for the workplace.',
-      ] },
+      ], after: ['Our German classes: online, levels A1 to B2, 45 days per module. <a href="/training/#german">See German classes</a>.'] },
       { type: 'links', h2: 'Germany by profession', items: [
         { title: 'Nurses', text: 'Recognition as a Pflegefachkraft, German to B2 and placement with a hospital or care home.', href: '/nursing-careers/germany/' },
         { title: 'Physiotherapists', text: 'A regulated profession: state recognition and German are required before you can treat patients.' },
@@ -680,7 +680,7 @@ export const countries: Page[] = [
         body: [
           'The CNC machinist visa cost has several parts. Budget for tests, medicals, police certificates, flights and the first month’s rent, along with the assessment fee. The government charge for a main applicant on the points route is AUD 6,135 from 1 July 2026, and it goes up each 1 July. Certain firms cover sponsorship costs, so get the split in writing. Our cost guide and calculator itemise everything.',
         ],
-        after: ['<a href="/fees/">Fees &rarr;</a>'],
+        after: ['Fees are explained and given in writing during your consultation.'],
       },
       {
         type: 'prose',
@@ -726,7 +726,7 @@ export const countries: Page[] = [
           { title: 'Registered partner advice', text: 'Visa advice from a registered agent partner with official MARN verification.' },
           { title: 'Trade assessment specialists', text: 'Direct guidance on drawings, technical interviews, and trade testing.' },
           { title: 'Zero visa fraud', text: 'We never sell jobs or make deceptive visa guarantees.' },
-          { title: 'Local Kerala presence', text: 'Offices in Thrissur and Kochi with dedicated Australian immigration specialists.' },
+          { title: 'Local Kerala presence', text: 'Offices in Thrissur and Kochi with advisers for Australian routes.' },
         ],
         after: ['<a href="/about-us/">About Mount Bell &rarr;</a> &nbsp;·&nbsp; <a href="/countries/australia/">Australia hub &rarr;</a>'],
       },
@@ -769,14 +769,14 @@ export const countries: Page[] = [
         h2: 'Speak to an Adviser',
         body: ['Talk to Mount Bell about CNC machinist jobs in Australia. The first assessment is free.'],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -926,7 +926,7 @@ export const countries: Page[] = [
         body: [
           'The welder visa cost has several parts. Budget for the skills assessment, English test, medicals, police certificates, flights and first rent. The government charge for a points-tested main applicant is AUD 6,135 from 1 July 2026, and it rises every 1 July. For sponsored routes, ask in writing which charges the employer pays and which you pay. Trade migration Australia can cost less when an employer pays the sponsorship charges. Our cost guide and calculator give a full breakdown.',
         ],
-        after: ['<a href="/fees/">Fees &rarr;</a>'],
+        after: ['Fees are explained and given in writing during your consultation.'],
       },
       {
         type: 'prose',
@@ -969,7 +969,7 @@ export const countries: Page[] = [
         h2: 'Why Mount Bell',
         intro: 'Read how our team works, who reviews each page and which licences we hold on the About pages, then book a free profile check. You can also return to our Australia hub to see every route to welder jobs in Australia for Indians side by side.',
         items: [
-          { title: 'Registered trade migration', text: 'Trade assessment and visa planning with registered migration agents.' },
+          { title: 'Registered trade migration', text: 'Trade assessment and visa planning in one place.' },
           { title: 'Hands-on practical guidance', text: 'Preparation for weld tests, technical interviews, and White Card compliance.' },
           { title: 'Ethical recruitment licence', text: 'MEA-licensed agency with no hidden fees or bogus job charges.' },
           { title: 'Full family visa support', text: 'Partner and dependent children included seamlessly on your file.' },
@@ -1015,14 +1015,14 @@ export const countries: Page[] = [
         h2: 'Speak to an Adviser',
         body: ['Talk to Mount Bell about welder jobs in Australia for Indians. The first assessment is free.'],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -1175,7 +1175,7 @@ export const countries: Page[] = [
         body: [
           'The mechanic visa cost has several parts. Plan for assessment fees, an English test, medicals, police certificates, flights and the first month’s rent. A points-route main applicant pays a government charge of AUD 6,135 from 1 July 2026, rising each 1 July. Automotive trades Australia employers sometimes pay sponsorship charges, so ask in writing who pays what. Our cost guide and calculator list every item.',
         ],
-        after: ['<a href="/fees/">Fees &rarr;</a>'],
+        after: ['Fees are explained and given in writing during your consultation.'],
       },
       {
         type: 'prose',
@@ -1221,7 +1221,7 @@ export const countries: Page[] = [
           { title: 'Trade assessment expertise', text: 'Proven experience matching workshop records to Australian trade units.' },
           { title: 'Licensed immigration partner', text: 'Registered agent partner advice with verifiable MARN credentials.' },
           { title: 'Employer & points pathways', text: 'Objective comparison between Skills in Demand employer sponsorship and points PR.' },
-          { title: 'Clear fee stages', text: 'All government fees, skills assessment charges, and agency costs quoted upfront.' },
+          { title: 'Fees in writing', text: 'Fees are explained and given in writing during your consultation.' },
         ],
         after: ['<a href="/about-us/">About Mount Bell &rarr;</a> &nbsp;·&nbsp; <a href="/countries/australia/">Australia hub &rarr;</a>'],
       },
@@ -1264,14 +1264,14 @@ export const countries: Page[] = [
         h2: 'Speak to an Adviser',
         body: ['Talk to Mount Bell about mechanic jobs in Australia for Indians. The first assessment is free.'],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -1299,7 +1299,7 @@ export const countries: Page[] = [
       },
       {
         type: 'note',
-        text: 'Licensed by the Ministry of External Affairs as a recruiting agent: B-1921/KER/PART/100/5/10348/2023 (<a href="https://emigrate.gov.in" target="_blank" rel="noopener">verify on eMigrate</a>) &nbsp;·&nbsp; Offices in Thrissur and Kochi, plus online consultations across Kerala &nbsp;·&nbsp; Written timelines, fees and the registered migration agent’s name before you commit',
+        text: 'Licensed by the Ministry of External Affairs as a recruiting agent: B-1921/KER/PART/100/5/10348/2023 (<a href="https://emigrate.gov.in" target="_blank" rel="noopener">verify on eMigrate</a>) &nbsp;·&nbsp; Offices in Thrissur and Kochi, plus online consultations across Kerala &nbsp;·&nbsp; Written timelines and fees before you commit',
       },
       {
         type: 'facts',
@@ -1320,7 +1320,7 @@ export const countries: Page[] = [
         type: 'prose',
         h2: 'Is Australia IT Migration from India Right for You?',
         body: [
-          'IT professionals from Kerala often work at Technopark, Infopark or Cyberpark before applying. Assessors judge duties, not job titles, so a developer titled consultant can still qualify. Applicants in Thiruvananthapuram, Kozhikode and Kannur can start with a video consultation, then visit our Thrissur or Kochi office.',
+          'IT professionals from Kerala often work at Technopark, Infopark or Cyberpark before applying. Assessors judge duties, not job titles, so a developer titled consultant can still qualify. Applicants in Trivandrum, Calicut and Kannur can start with a video consultation, then visit our Thrissur or Kochi office.',
         ],
         list: [
           '<strong>It suits you if:</strong> your role matches an eligible ICT occupation, you are under 45 with Competent English or better, you have recent well-documented IT experience, and you want PR rather than a tied work visa.',
@@ -1517,14 +1517,14 @@ export const countries: Page[] = [
         h2: 'Speak to an Adviser',
         body: ['Talk to a Mount Bell adviser about Australia IT migration from India. The first assessment is free.'],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -1659,7 +1659,7 @@ export const countries: Page[] = [
         ],
         after: [
           'A refused application is generally not refunded, so lodge only when everything is complete.',
-          '<a href="/fees/">Fees &rarr;</a> &nbsp;·&nbsp; <a href="/tools/migration-cost-calculator/">Cost calculator &rarr;</a>',
+          'Fees are explained and given in writing during your consultation. <a href="/tools/migration-cost-calculator/">Cost calculator &rarr;</a>',
         ],
       },
       {
@@ -1767,14 +1767,14 @@ export const countries: Page[] = [
         h2: 'Speak to an Adviser',
         body: ['Talk to a Mount Bell adviser about the Australia Skills in Demand visa for your profile. The first assessment is free.'],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -1803,7 +1803,7 @@ export const countries: Page[] = [
       },
       {
         type: 'note',
-        text: 'Licensed by the Ministry of External Affairs as a recruiting agent: B-1921/KER/PART/100/5/10348/2023 (<a href="https://emigrate.gov.in" target="_blank" rel="noopener">verify on eMigrate</a>) &nbsp;·&nbsp; Offices in Thrissur and Kochi, plus online consultations across Kerala &nbsp;·&nbsp; Written timelines, fees and the registered migration agent’s name before you commit',
+        text: 'Licensed by the Ministry of External Affairs as a recruiting agent: B-1921/KER/PART/100/5/10348/2023 (<a href="https://emigrate.gov.in" target="_blank" rel="noopener">verify on eMigrate</a>) &nbsp;·&nbsp; Offices in Thrissur and Kochi, plus online consultations across Kerala &nbsp;·&nbsp; Written timelines and fees before you commit',
       },
       {
         type: 'facts',
@@ -2011,14 +2011,14 @@ export const countries: Page[] = [
         h2: 'Speak to an Adviser',
         body: ['Talk to a Mount Bell adviser about the Australia subclass 189 visa. The first assessment is free.'],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -2268,14 +2268,14 @@ export const countries: Page[] = [
         h2: 'Talk to Mount Bell',
         body: ['Talk to Mount Bell about the Australia subclass 491 visa and your other options. The first assessment is free.'],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -2321,7 +2321,7 @@ export const countries: Page[] = [
         h2: 'Why Work With Canada Immigration Consultants in Kerala?',
         body: [
           'A missing reference letter, an expired test score or a gap between your profile and your documents can lead to refusal and lost fees. Experienced Canada immigration consultants in Kerala understand both sides of the journey: the Indian paperwork you collect here and the Canada immigration requirements set by IRCC.',
-          'As Canada immigration consultants in Kerala, Mount Bell assesses your profile honestly, matches you to a realistic pathway and prepares your document file. Where formal representation before IRCC is required, your file is handled by a Regulated Canadian Immigration Consultant, a CICC licensed representative, as Canadian law requires.',
+          'As Canada immigration consultants in Kerala, Mount Bell assesses your profile honestly, matches you to a realistic pathway and prepares your document file. Where paid representation before IRCC is needed, Canadian law requires a licensed representative.',
         ],
       },
       {
@@ -2415,8 +2415,7 @@ export const countries: Page[] = [
           'Settlement funds: not a fee; you keep this money',
         ],
         after: [
-          'Mount Bell shares its own fee in writing on our Fees page.',
-          '<a href="/fees/">Fees &rarr;</a>',
+                    'Fees are explained and given in writing during your consultation.',
         ],
       },
       {
@@ -2452,8 +2451,7 @@ export const countries: Page[] = [
         items: [
           { title: 'Local Kerala offices', text: 'Canada immigration consultants in Kerala at two real offices, Thrissur and Kochi.' },
           { title: 'Government licensed', text: 'Ministry of External Affairs recruiting-agent licence B-1921/KER/PART/100/5/10348/2023.' },
-          { title: 'RCIC representation', text: 'Formal IRCC representation through a licensed RCIC partner.' },
-          { title: 'Transparent pricing', text: 'Written fee stages and no guaranteed-visa promises.' },
+          { title: 'Transparent pricing', text: 'Fees are explained and given in writing during your consultation. We never promise a guaranteed visa.' },
           { title: 'Bilingual advisers', text: 'Malayalam- and English-speaking advisers.' },
         ],
         after: ['<a href="/free-immigration-assessment/">Free assessment &rarr;</a> &nbsp;·&nbsp; <a href="/success-stories/">Success stories &rarr;</a>'],
@@ -2495,14 +2493,14 @@ export const countries: Page[] = [
           'Talk to our Canada immigration consultants in Kerala at our Thrissur or Kochi office, or online. Share your age, qualification, experience and test score on WhatsApp for your best-fit route within two working hours.',
         ],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],
@@ -2668,9 +2666,8 @@ export const countries: Page[] = [
         intro: 'As Express Entry consultants in Kerala, Mount Bell combines local support with licensed Canadian representation for Canada Express Entry from India.',
         items: [
           { title: 'Direct office access', text: 'Offices in Thrissur and Kochi, plus online consultations.' },
-          { title: 'CICC licensed partner', text: 'Representation before IRCC through a Regulated Canadian Immigration Consultant.' },
           { title: 'Realistic scoring', text: 'Honest scoring, including advice when another route suits you better.' },
-          { title: 'Transparent fees', text: 'Written fee stages and no guaranteed-invitation promises.' },
+          { title: 'Transparent fees', text: 'Fees are explained and given in writing during your consultation. We never promise a guaranteed invitation.' },
           { title: 'Bilingual guidance', text: 'Express Entry from Kerala guidance in Malayalam and English.' },
         ],
         after: ['<a href="/countries/canada/">Canada immigration consultants in Kerala &rarr;</a>'],
@@ -2712,14 +2709,14 @@ export const countries: Page[] = [
           'Talk to our Canada desk at our Thrissur or Kochi office, or online. Share your age, qualification, experience and test score on WhatsApp, and receive your best-fit Canada Express Entry from India plan within two working hours.',
         ],
         list: [
-          'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-          'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+          'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+          'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
           'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
           '<a href="/free-immigration-assessment/">Book a free assessment &rarr;</a>',
         ],
         after: [
-          '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-          '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+          '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
         ],
       },
     ],

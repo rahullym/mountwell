@@ -70,10 +70,10 @@ const { id = 'lead', compact = false, bar = false, heading = 'Book a free consul
 
   <div class="lead-done" role="status" aria-live="polite">
     <div class="tick"><Icon name="check" size={26} /></div>
-    <p class="h3">Thank you, <span data-first-name></span>.</p>
+    <p class="h3">Thank you<span data-first-name></span>. Our team will contact you shortly.</p>
     <p class="muted" style="margin-top:8px">Your details are ready to send to our consultants on WhatsApp. If WhatsApp did not open, use the button below or call us.</p>
     <div style="display:grid;gap:10px;margin-top:16px">
-      <a class="btn btn-wa" data-wa-link target="_blank" rel="noopener" href="#"><Icon name="whatsapp" size={20} /> Send on WhatsApp</a>
+      <a class="btn btn-wa" data-wa-link target="_blank" rel="noopener" href={`https://wa.me/${site.whatsapp}`}><Icon name="whatsapp" size={20} /> Send on WhatsApp</a>
       <a class="btn btn-ghost" href={`tel:${site.phone.tel}`}><Icon name="phone" size={18} /> Call {site.phone.display}</a>
     </div>
   </div>
@@ -130,7 +130,7 @@ const { id = 'lead', compact = false, bar = false, heading = 'Book a free consul
       if (box.dataset.endpoint) {
         fetch(box.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch(() => {});
       }
-      box.querySelector('[data-first-name]')!.textContent = data.name.trim().split(/\s+/)[0];
+      box.querySelector('[data-first-name]')!.textContent = ', ' + data.name.trim().split(/\s+/)[0];
       box.querySelector<HTMLAnchorElement>('[data-wa-link]')!.href = url;
       box.classList.add('is-done');
       window.open(url, '_blank', 'noopener');

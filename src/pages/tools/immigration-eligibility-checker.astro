@@ -5,7 +5,7 @@ import FinalCta from '../../components/FinalCta.astro';
 import { site, professions } from '../../data/site';
 
 const title = 'Immigration Eligibility Calculator | Mount Bell';
-const description = 'Free immigration eligibility calculator. Answer five questions and see which countries and routes fit your profession, age, qualification and languages.';
+const description = 'Free immigration eligibility calculator. Answer six questions and see which countries and routes fit your profession, age, qualification and languages.';
 
 // qual: 0 below Plus Two, 1 Plus Two, 2 diploma or trade certificate, 3 degree.
 // lang: the language a route depends on, used to suggest the next step.
@@ -15,7 +15,7 @@ const nurseOr = (nurse: string, other: string) => ({ Nurse: nurse, '*': other })
 const routes = [
   { name: 'Australia: points-tested PR', profs: auList, goals: ['pr'], qual: 2, maxAge: 44, lang: 'en', needs: 'A positive skills assessment, an English test and at least 65 points.', href: nurseOr('/nursing-careers/australia/', '/countries/australia/') },
   { name: 'Australia: employer-sponsored visa', profs: auList, goals: ['work'], qual: 2, lang: 'en', needs: 'An approved employer to sponsor you, relevant experience and an English test.', href: nurseOr('/nursing-careers/australia/', '/countries/australia/') },
-  { name: 'Canada: Express Entry and provincial nomination', profs: [...healthcare, 'Welder', 'CNC machinist', 'Mechanic', 'Electrician', 'HVAC technician', 'Fitter', 'IT professional', 'Teacher', 'Other'], goals: ['pr'], qual: 2, lang: 'en', needs: 'A language test, an educational credential assessment and a competitive CRS score.', href: { '*': '/countries/#canada' } },
+  { name: 'Canada: Express Entry and provincial nomination', profs: [...healthcare, 'Welder', 'CNC machinist', 'Mechanic', 'Electrician', 'HVAC technician', 'Fitter', 'IT professional', 'Teacher', 'Other'], goals: ['pr'], qual: 2, lang: 'en', needs: 'A language test, an educational credential assessment and a competitive CRS score.', href: { '*': '/countries/canada/' } },
   { name: 'Germany: nurse recognition', profs: ['Nurse'], goals: ['work'], qual: 2, lang: 'de', needs: 'Recognition of your qualification and German, usually to B2.', href: { '*': '/nursing-careers/germany/' } },
   { name: 'Germany: physiotherapist recognition', profs: ['Physiotherapist'], goals: ['work'], qual: 2, lang: 'de', needs: 'State recognition of your qualification and German.', href: { '*': '/countries/germany/' } },
   { name: 'Germany: vehicle mechanics and drivers', profs: ['Mechanic', 'Driver'], goals: ['work'], qual: 1, lang: 'de', needs: 'Recognition of your training or licence, and workplace German.', href: { '*': '/countries/germany/' } },
@@ -49,7 +49,7 @@ export const prerender = false;
     <header class="page-head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Immigration eligibility calculator</span></nav>
       <h1 class="page-title">Immigration Eligibility Calculator</h1>
-      <p class="lede">Check your eligibility to migrate in two minutes. Tell us your profession and four other details, and see which of Mount Bell’s routes are worth a conversation.</p>
+      <p class="lede">Check your eligibility to migrate in two minutes. Tell us your profession and five other details, and see which of Mount Bell’s routes are worth a conversation.</p>
     </header>
 
     <div class="calc" data-checker data-routes={JSON.stringify(routes)} data-wa={site.whatsapp}>
@@ -84,7 +84,7 @@ export const prerender = false;
         <p class="verdict" data-verdict></p>
         <ul class="routes" data-list></ul>
         <p data-note></p>
-        <a class="btn btn-light btn-block" data-wa-link target="_blank" rel="noopener" href="#"><Icon name="whatsapp" size={20} /> Send my answers to a consultant</a>
+        <a class="btn btn-light btn-block" data-wa-link target="_blank" rel="noopener" href={`https://wa.me/${site.whatsapp}`}><Icon name="whatsapp" size={20} /> Send my answers to a consultant</a>
         <a class="btn btn-ghost btn-block" style="border-color:rgba(255,255,255,.28);color:#fff" href="/free-immigration-assessment/" aria-haspopup="dialog" data-open-eligibility>Book a free consultation</a>
       </aside>
     </div>
