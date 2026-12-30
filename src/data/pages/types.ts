@@ -4,7 +4,7 @@
 export interface LinkItem { title: string; text: string; href?: string; id?: string; meta?: string; tags?: string[] }
 
 export type Block =
-  | { type: 'prose'; h2?: string; h3?: string; body: string[]; list?: string[]; after?: string[] }
+  | { type: 'prose'; h2?: string; h3?: string; id?: string; body: string[]; list?: string[]; after?: string[] }
   | { type: 'facts'; h2?: string; intro?: string; rows: [string, string][] }
   | { type: 'steps'; h2: string; intro?: string; items: { title: string; text: string }[]; after?: string[] }
   | { type: 'checks'; h2: string; intro?: string; items: { title: string; text: string }[] }

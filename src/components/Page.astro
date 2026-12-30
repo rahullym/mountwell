@@ -70,7 +70,7 @@ if (uses('candidates')) {
     <div class:list={['doc', page.wide && 'wide']}>
       <div class="doc-main">
         {visible.map((b) => (
-          <section class:list={['blk', b.type === 'prose' && b.h3 && !b.h2 && 'blk-sub']}>
+          <section id={b.type === 'prose' ? b.id : undefined} class:list={['blk', b.type === 'prose' && b.h3 && !b.h2 && 'blk-sub']}>
             {'h2' in b && b.h2 && <h2>{b.h2}</h2>}
             {'intro' in b && b.intro && <p class="intro" set:html={b.intro} />}
 

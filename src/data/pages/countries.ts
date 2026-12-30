@@ -87,6 +87,7 @@ export const countries: Page[] = [
       {
         type: 'prose',
         h3: 'Canada',
+        id: 'canada',
         body: [],
         list: [
           'Route: points-ranked federal system and provincial programmes',
@@ -120,6 +121,7 @@ export const countries: Page[] = [
       {
         type: 'prose',
         h3: 'Netherlands',
+        id: 'netherlands',
         body: [],
         list: [
           'Route: highly skilled migrant permit through a recognised sponsor',
@@ -131,6 +133,7 @@ export const countries: Page[] = [
       {
         type: 'prose',
         h3: 'Poland and Eastern Europe',
+        id: 'europe',
         body: [],
         list: [
           'Route: job-based permit in Poland, Latvia, Lithuania or Bulgaria',
@@ -141,6 +144,7 @@ export const countries: Page[] = [
       {
         type: 'prose',
         h3: 'Denmark',
+        id: 'denmark',
         body: [],
         list: [
           'Route: shortage-list and salary schemes; nurse recruitment from outside the EU is paused until 31 December 2026',
@@ -159,6 +163,7 @@ export const countries: Page[] = [
       {
         type: 'prose',
         h3: 'Maldives',
+        id: 'maldives',
         body: [],
         list: [
           'Route: fixed-term contracts in healthcare, hospitality and technical roles, close to Kerala',
