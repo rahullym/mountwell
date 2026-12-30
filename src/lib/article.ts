@@ -12,10 +12,12 @@ export interface PortableNode {
 export type Piece = { html: string } | { node: PortableNode };
 
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+/** Links pasted from ChatGPT carry its tracking tag; other parameters stay. */
+const untag = (href: string) => href.replace(/([?&])utm_source=chatgpt\.com(&|(?=#|$))/gi, (_, lead, more) => (more ? lead : ''));
 const safeLink = (href = '') => /^(https?:|mailto:|tel:|\/|#)/i.test(href.trim());
 
 function inline(node: PortableNode): string {
-  const links = new Map((node.markDefs ?? []).filter((d) => d._type === 'link' && safeLink(d.href)).map((d) => [d._key, d.href!.trim()]));
+  const links = new Map((node.markDefs ?? []).filter((d) => d._type === 'link' && safeLink(d.href)).map((d) => [d._key, untag(d.href!.trim())]));
   let html = '';
   let open: string | undefined;
   for (const { text = '', marks = [] } of node.children ?? []) {

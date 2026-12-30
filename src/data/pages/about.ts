@@ -19,7 +19,7 @@ export const about: Page[] = [
       { type: 'facts', rows: [
         ['Legal name', site.legalName],
         ...founded,
-        ['Main branch', 'Kochi, Kerala'],
+        ['Main branch (head office)', 'Kochi, Kerala'],
         ['Branch office', 'Thrissur, Kerala'],
         ['Licence', `${site.licence.type}, ${site.licence.number}`],
         ['Destinations', 'Australia, Canada, Germany, Denmark, Malta, the Maldives, the Netherlands, Latvia, Poland, Lithuania and Bulgaria'],
@@ -28,9 +28,9 @@ export const about: Page[] = [
       { type: 'checks', h2: 'Why choose Mount Bell', items: reasons },
       { type: 'links', h2: 'More about us', items: [
         { title: 'Our team', text: 'The consultants you meet in Thrissur and Kochi.', href: '/about-us/team/' },
-        { title: 'Licences and accreditations', text: 'Our MEA licence number and how to verify it yourself on eMigrate.', href: '/about-us/licences/' },
+        { title: 'Licence', text: 'Our MEA licence number and how to verify it yourself on eMigrate.', href: '/about-us/licences/' },
         { title: 'How it works', text: 'The six stages from your first assessment to your first week abroad.', href: '/how-it-works/' },
-        { title: 'Fees', text: 'What we charge for, what is paid to others, and when each payment falls due.', href: '/fees/' },
+        { title: 'Fees', text: 'What we charge for and what is paid to others.', href: '/fees/' },
         { title: 'Success stories', text: 'Clients in their own words, and photos from travel days.', href: '/success-stories/' },
       ] },
     ],
@@ -58,13 +58,14 @@ export const about: Page[] = [
     related: ['/about-us/', '/about-us/licences/', '/how-it-works/'],
   },
   {
-    path: '/about-us/licences/', crumb: 'Licences and accreditations',
-    title: 'Mount Bell MEA Licence and Accreditations',
+    path: '/about-us/licences/', crumb: 'Licence',
+    title: 'Mount Bell MEA Licence',
     description: `Mount Bell's MEA Recruiting Agent licence number is ${site.licence.number}. See what the licence covers and how to verify it on the eMigrate portal.`,
-    h1: 'Mount Bell MEA Licence and Accreditations',
+    h1: 'Mount Bell MEA Licence',
     lede: 'Recruiting for overseas jobs from India is legal only with a licence from the Ministry of External Affairs. This is ours, and this is how you check it.',
     blocks: [
       { type: 'cert' },
+      { type: 'facts', rows: [['Licence contact', `<a href="tel:${site.licence.contact.tel}">${site.licence.contact.display}</a>`]] },
       { type: 'prose', h2: 'What the licence means', body: [
         'Under the Emigration Act, 1983, only a registered Recruiting Agent may recruit Indian citizens for employment abroad. The licence is issued by the Protector General of Emigrants in the Ministry of External Affairs and is listed publicly on the government’s eMigrate portal.',
         'A licensed agent is answerable to the Ministry for how it recruits. That gives you somewhere to complain if something goes wrong, which you do not have with an unregistered agent or a sub-agent working on commission.',
@@ -150,7 +151,7 @@ export const about: Page[] = [
         'With your eligibility report you receive a written, stage-by-stage estimate for your route, and we tell you when an authority’s processing time changes.',
       ] },
       { type: 'faq', h2: 'Questions about the process', items: [
-        { q: 'Is the first assessment really free?', a: 'Yes. The first eligibility assessment is free at our Thrissur and Kochi offices, by phone or by video call. You pay nothing until you have a written fee schedule and decide to go ahead.' },
+        { q: 'Is the first assessment really free?', a: 'Yes. The first eligibility assessment is free at our Thrissur and Kochi offices, by phone or by video call. Fees are explained and given in writing during your consultation.' },
         { q: 'Can I start while I am still preparing for my language exam?', a: 'Yes. Document checks and skills assessment preparation usually run alongside language coaching, so the exam does not hold up the rest of your file.' },
         { q: 'Do I have to come to the office?', a: 'No. People elsewhere in Kerala, in other states or already working abroad work with us by phone and video call. We tell you in advance if a stage needs original documents or a visit.' },
       ] },
@@ -160,25 +161,24 @@ export const about: Page[] = [
   {
     path: '/fees/', parent: '/about-us/', crumb: 'Fees',
     title: 'Immigration Consultant Fees: How Mount Bell Charges',
-    description: 'How immigration consultant fees work at Mount Bell: a free first assessment, a written fee schedule per programme, staged payments and stated refund terms.',
+    description: 'How immigration consultant fees work at Mount Bell: a free first assessment, fees explained and given in writing during your consultation, and stated refund terms.',
     h1: 'Immigration Consultant Fees at Mount Bell',
-    lede: 'Our fees are set per programme, because a points-tested PR file and a hospital placement involve different work. This page explains how the fee is built and when you pay it.',
+    lede: 'Our fees are set per programme, because a points-tested PR file and a hospital placement involve different work. This page explains how the fee is built.',
     blocks: [
       { type: 'checks', h2: 'What you can expect', items: [
         { title: 'A free first assessment', text: 'You pay nothing to find out where you qualify.' },
-        { title: 'A written fee schedule before any payment', text: 'It shows our service fee for your programme and what that fee includes.' },
-        { title: 'Third-party costs listed separately', text: 'Government visa charges, exam fees, skills assessment and registration fees, medicals and translations are paid to those bodies and are shown as separate lines.' },
-        { title: 'Payment in stages', text: 'The service fee is split across the stages of your file, as set out in your agreement, not collected in full on day one.' },
+        { title: 'Fees in writing', text: 'Fees are explained and given in writing during your consultation.' },
+        { title: 'Third-party costs are separate', text: 'Government visa charges, exam fees, skills assessment and registration fees, medicals and translations are paid to those bodies.' },
         { title: 'Refund terms in writing', text: 'Your agreement states what is refundable and in which circumstances, before you sign.' },
         { title: 'A receipt for every payment', text: 'Each payment is receipted in the company’s name.' },
       ] },
       { type: 'prose', h2: 'Why there is no price list on this page', body: [
         'The cost of moving abroad is mostly made up of charges we do not set, and they change: visa application charges, assessing authority fees, exam fees and, for some routes, proof of funds. A single figure here would be out of date or misleading for most readers.',
-        'Ask for the fee schedule for your programme and you will have it in writing, with our service fee and the third-party costs side by side. You are free to take it away and compare.',
+        'Fees are explained and given in writing during your consultation. You are free to take them away and compare.',
       ] },
       { type: 'faq', h2: 'Questions about fees', items: [
         { q: 'Do you charge for the first consultation?', a: 'No. The first eligibility assessment is free, in person, by phone or by video call.' },
-        { q: 'Are there hidden charges?', a: 'No. Anything you will have to pay, to us or to anyone else, is listed in the written fee schedule you receive before your first payment.' },
+        { q: 'Are there hidden charges?', a: 'No. Anything you will have to pay, to us or to anyone else, is explained and given in writing during your consultation.' },
         { q: 'What happens if my visa is refused?', a: 'Visa decisions are made by the destination country, and no consultant can guarantee one. Your agreement sets out which parts of our fee are refundable in that case. Fees already paid to governments, exam bodies and assessing authorities are generally not returned by those bodies.' },
       ] },
     ],

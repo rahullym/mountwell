@@ -34,15 +34,15 @@ const licence = 'B-1921/KER/PART/100/5/10348/2023';
 const contact = (h2: string, text: string, wa: string): Block => ({
   type: 'prose', h2, body: [text],
   list: [
-    'Call: <a href="tel:+919207014777">+91 9207014777</a>',
-    `WhatsApp: <a href="${waLink(wa)}" target="_blank" rel="noopener">+91 9207014777</a> [CONFIRM WhatsApp number]`,
-    'Thrissur landline: <a href="tel:+914872221317">+91 487 2221317</a>',
+    'Call: <a href="tel:+919207014777">+91 92070 14777</a>',
+    `WhatsApp: <a href="${waLink(wa)}" target="_blank" rel="noopener">+91 92070 14777</a> [CONFIRM WhatsApp number]`,
+    'Thrissur landline: <a href="tel:+914872221317">+91 487 222 1317</a>',
     'Email: <a href="mailto:edu@mountbell.com">edu@mountbell.com</a>',
     '<a href="/free-immigration-assessment/">Book a free nurse assessment</a>',
   ],
   after: [
-    '<strong>Thrissur Office (HQ)</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
-    '<strong>Kochi Office</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+    '<strong>Kochi (main branch and head office)</strong><br />Mathewsons Centre Point, 5th Floor, Metro Pillar No. 485, Palarivattom P O, Mamangalam, Edappally Road, Kochi, Kerala 682025',
+    '<strong>Thrissur branch</strong><br />Fair Trade Center, TUDA Road, Ashwini Jn, Thrissur, Kerala 680022',
   ],
 });
 
@@ -141,13 +141,13 @@ const pagesRaw: Page[] = [
       { type: 'steps', h2: 'How Overseas Nurse Recruitment Works at Mount Bell', intro: 'Overseas nurse recruitment involves a regulator, an employer, an embassy and sometimes Indian emigration clearance. Our nurse migration consultants coordinate all four in seven written steps.', items: [
         { title: 'Free assessment', text: 'a nurse adviser reviews your file and shortlists one or two countries' },
         { title: 'Documents', text: 'certificates, experience letters, council verification and attestation' },
-        { title: 'Language', text: 'OET, IELTS or German classes at our Thrissur centre' },
+        { title: 'Language', text: 'online IELTS or German classes, with flexible timing' },
         { title: 'Registration', text: 'we prepare and track your application to the regulator' },
         { title: 'Interview and offer', text: 'interviews with checked employers, with a mock session first' },
         { title: 'Visa and emigration', text: 'your visa file and eMigrate clearance where it applies' },
-        { title: 'Departure', text: 'a pre-departure briefing and a named contact after you land' },
+        { title: 'Departure', text: 'a pre-departure briefing and a contact after you land' },
       ], after: [
-        go(['Document checklists', '/services/visa-documentation/'], ['OET, IELTS and German classes', '/services/language-test-preparation/']),
+        go(['Document checklists', '/services/visa-documentation/'], ['IELTS and German classes', '/services/language-test-preparation/']),
         'Most nurses take six to eighteen months from assessment to departure [VERIFY]. Language is usually the longest stage.',
       ] },
 
@@ -163,13 +163,12 @@ const pagesRaw: Page[] = [
       ] },
 
       { type: 'prose', h2: 'What Nurse Recruitment Costs', body: [
-        'The cost to work as a nurse abroad comes in two parts, and both are written down before you sign anything.',
+        'The cost to work as a nurse abroad comes in two parts: our service fee and third-party costs.',
       ], list: [
         'Mount Bell fee stages: [INSERT real stages and amounts]',
         'Third-party costs, paid directly to exam bodies, regulators and embassies: exams, verification, translation, registration, visa fees and medicals',
         'Costs and timelines vary by country, with Germany and Denmark usually the longest because of language training',
-        'Any charge not on your written schedule is not a Mount Bell fee',
-      ], after: [go(['Full fee breakdown', '/fees/'])] },
+              ], after: ['Fees are explained and given in writing during your consultation.'] },
 
       { type: 'prose', h2: 'Is Mount Bell a Licensed Nurse Recruitment Agency in Kerala?', body: [
         `Yes. Mount Bell holds MEA Recruiting Agent Licence ${licence}. Search it on the <a href="${site.licence.verifyUrl}" target="_blank" rel="noopener">eMigrate portal</a> before you pay any agency, including us.`,
@@ -190,20 +189,15 @@ const pagesRaw: Page[] = [
         'Your adviser stays on WhatsApp for your first weeks abroad',
       ] },
 
-      { type: 'prose', h2: 'Nurse Success Stories and Your Adviser', body: [], list: [
-        'Each story shows a nurse who moved into nursing jobs abroad with Mount Bell, published with written consent',
-        'One named adviser handles your file from first call to departure, so you never repeat your story to someone new',
+      { type: 'prose', h2: 'Your Adviser', body: [], list: [
+        'One adviser handles your file from first call to departure, so you never repeat your story to someone new',
         'Our nurse migration consultants work only on nursing and healthcare files [CONFIRM], so your adviser knows each regulator’s process',
-      ] },
-
-      { type: 'prose', h2: 'Current Nursing Openings', body: [
-        'Every opening is checked by our nurse recruitment agency in Kerala before it is listed, and filled roles come down the same week. Get alerts for nursing jobs abroad on WhatsApp or email.',
       ] },
 
       { type: 'faq', h2: 'Frequently Asked Questions', items: [
         { q: 'Which is the best country for Indian nurses from Kerala?', a: 'It depends on your language score, experience and family plans. Australia suits strong English scorers who want PR, Germany has the most openings for German learners, Malta offers Europe in English, the Maldives is the quickest move and Denmark suits long-term planners.' },
         { q: 'Can GNM nurses work abroad?', a: 'Yes, in several countries, though some regulators ask for extra experience or an adaptation course. BSc nurses are accepted more widely. Our GNM vs BSc guide lists which countries accept each qualification.' },
-        { q: 'Do nurses need German for Germany?', a: 'Yes. Most nurses need B1 German to start the process and B2 for full recognition [VERIFY]. Mount Bell runs German classes in Thrissur, so you can study while your documents are processed.' },
+        { q: 'Do nurses need German for Germany?', a: 'Yes. Most nurses need B1 German to start the process and B2 for full recognition [VERIFY]. Mount Bell runs German classes online, from A1 to B2 at 45 days per module, so you can study while your documents are processed.' },
         { q: 'How do I know a nurse recruitment agency in Kerala is genuine?', a: 'Search its recruiting agent licence number on eMigrate and check the name and address match. Avoid visit-visa job offers, cash-only payments and guaranteed placements.' },
         { q: 'Can I take my family with me?', a: 'In most of our destinations, a spouse and children can join once you hold a work permit, subject to income and housing rules. Our Dependent and Family Visa page explains each country.' },
         { q: 'How long does the process take?', a: 'Most nurses take six to eighteen months from assessment to departure [VERIFY]. Language preparation is usually the longest stage, especially for Germany and Denmark. Your adviser gives you a written timeline after the first assessment.' },
@@ -234,7 +228,7 @@ const pagesRaw: Page[] = [
         ['Visa options', 'employer-sponsored and skilled visas set by the Department of Home Affairs'],
         ['Family', 'partner and dependent children can usually be included on the visa'],
         ['Route to permanent residence', 'yes, through employer nomination or skilled visas'],
-        ['Typical time from first assessment to departure', '12 to 24 months [VERIFY with Mount Bell case data]'],
+        ['Registration time', 'the NMBA aims to assess an application within four to six weeks of receiving all required documents; some take longer (<a href="https://www.nursingmidwiferyboard.gov.au/Accreditation/IQNM/Registration/Registration-application-stages.aspx" target="_blank" rel="noopener">official NMBA timeline</a>)'],
       ] },
 
       { type: 'prose', h2: 'Can Kerala Nurses Work as a Nurse in Australia?', body: [
@@ -267,7 +261,7 @@ const pagesRaw: Page[] = [
         'TOEFL iBT: the NMBA total and per-section scores [VERIFY]',
         'Validity: results must be recent when you apply, and the NMBA sets rules on combining test sittings [VERIFY]',
       ], after: [
-        'Many Kerala nurses choose OET because its tasks are built around clinical situations. Mount Bell runs OET and IELTS classes in Thrissur.',
+        'Many Kerala nurses choose OET because its tasks are built around clinical situations. Mount Bell runs a 1 month IELTS course online, with flexible timing.',
         go(['Compare the two tests', '/resources/oet-vs-ielts-for-nurses/'], ['Coaching', '/services/language-test-preparation/']),
       ] },
 
@@ -331,26 +325,22 @@ const pagesRaw: Page[] = [
         'ANMAC skills assessment fee, for skilled visas',
         'Nurse visa Australia application fees, medicals and police clearance',
         'Mount Bell service fee stages: [INSERT real stages and amounts]',
-      ], after: [`Every Mount Bell fee is written down before you start. ${a('Full breakdown', '/fees/')}.`] },
+      ], after: ['Fees are explained and given in writing during your consultation.'] },
 
       { type: 'prose', h2: 'How Mount Bell Supports Your Move', body: [
         `Mount Bell holds Ministry of External Affairs Recruiting Agent Licence ${licence}. You can check it on the <a href="${site.licence.verifyUrl}" target="_blank" rel="noopener">eMigrate portal</a> before you pay anything. [Confirm the licence is current before publishing]`,
         'For Australia nurse migration from Kerala, our support covers every stage:',
       ], list: [
         'One nurse adviser handles your file from assessment to departure',
-        'OET, IELTS and PTE preparation at our Thrissur centre',
+        'IELTS preparation: a 1 month course, online with flexible timing',
         'Document checks before every submission to Ahpra, ANMAC and Home Affairs',
         'Mock interviews for employer interviews, based on Australian clinical scenarios',
         'We never promise a guaranteed job or visa; the NMBA, employers and Home Affairs decide',
         'We follow the WHO Global Code of Practice on the International Recruitment of Health Personnel',
       ] },
 
-      { type: 'prose', h2: 'Nurse Story', body: [
-        'Real stories from Indian nurses in Australia show you what the timeline looks like in practice.',
-      ] },
-
       { type: 'faq', h2: 'Frequently Asked Questions', items: [
-        { q: 'How long does Australia nurse migration from Kerala take?', a: 'Most nurses take 12 to 24 months from first assessment to arrival [VERIFY]. English tests and NMBA exams usually take the longest. Nurses who already hold the required OET or IELTS score move faster. Your adviser gives you a written timeline after the first assessment.' },
+        { q: 'How long does Australia nurse migration from Kerala take?', a: 'The NMBA aims to assess a registration application within four to six weeks of receiving all required documents, though some take longer. English tests, the NMBA exams and your visa add to that, and nurses who already hold the required OET or IELTS score move faster. Your adviser gives you a written timeline after the first assessment.' },
         { q: 'Can GNM nurses work as a nurse in Australia?', a: 'GNM nurses can apply, but the NMBA assesses each qualification against Australian registered nurse standards, and some GNM profiles need more evidence or are not eligible [VERIFY]. BSc and Post-basic BSc nurses usually have a smoother path. A free assessment tells you where you stand.' },
         { q: 'Is OET accepted for nurses in Australia?', a: 'Yes. The NMBA accepts OET, IELTS Academic, PTE Academic and TOEFL iBT for registration, as long as you meet the minimum score in every component [VERIFY current scores]. Many Kerala nurses prefer OET because it uses healthcare scenarios.' },
         { q: 'Do I need a job offer before I apply?', a: 'No. You can apply for NMBA registration and a skilled visa without a job offer. A job offer is needed for employer-sponsored visas such as the Skills in Demand visa. Many nurses register first, then apply for nursing jobs in Australia.' },
@@ -399,7 +389,7 @@ const pagesRaw: Page[] = [
 
       { type: 'steps', h2: 'Germany Nurse Recruitment from Kerala: 7 Steps and Timeline', intro: 'This is how to become a nurse in Germany from Kerala, with the time each step usually takes [VERIFY with Mount Bell case data].', items: [
         { title: 'Free assessment (week 1)', text: 'a nurse adviser checks your qualification, experience and German level' },
-        { title: 'German classes (6 to 12 months)', text: 'A1 to B1, then B2, with Goethe, telc or ÖSD exams' },
+        { title: 'German classes (45 days per module)', text: 'online, levels A1 to B2, for Goethe, telc or ÖSD exams' },
         { title: 'Documents (4 to 8 weeks, alongside language)', text: 'we give you the full list of documents for nursing recognition in Germany, including syllabus, transcripts, registration and certified translations' },
         { title: 'Recognition application (3 to 4 months)', text: 'the state authority issues full recognition or a deficit notice' },
         { title: 'Job offer and interview (1 to 3 months)', text: 'interviews with German hospitals hiring Indian nurses and care providers' },
@@ -407,18 +397,18 @@ const pagesRaw: Page[] = [
         { title: 'Arrival and adaptation (3 to 12 months)', text: 'an adaptation course or knowledge test if needed, then full recognition' },
       ], after: [
         'Seen end to end, the Germany nurse job process takes 12 to 18 months. Your adviser gives you a written German nurse registration timeline after step 1.',
-        go(['Document checklist', '/services/visa-documentation/']),
+        go(['Visa documentation', '/services/visa-documentation/']),
       ] },
 
       { type: 'prose', h2: 'German Language for Nurses: Levels and Time', body: [
         'German language for nurses is the longest stage of Germany nurse recruitment from Kerala, and it decides your start date. Without the required German level, you cannot work as a nurse in Germany, however strong your clinical skills are.',
       ], list: [
-        'A1 to A2: about 3 to 4 months',
-        'B1: about 2 to 3 more months; Goethe B1 for nurses is often enough to apply for jobs and a visa [VERIFY]',
-        'B2: about 3 more months; B2 German for nurses is usually needed for full recognition [VERIFY]',
+        'Our classes: online, levels A1 to B2, 45 days per module',
+        'B1: Goethe B1 for nurses is often enough to apply for jobs and a visa [VERIFY]',
+        'B2: B2 German for nurses is usually needed for full recognition [VERIFY]',
         'Exams: Goethe-Institut, telc (including the telc nursing exam) or ÖSD',
       ], after: [
-        'Mount Bell runs German classes at our Thrissur centre, so you can study while your documents are prepared.',
+        'Classes are online with flexible timing, so you can study while your documents are prepared.',
         go(['Language and test preparation', '/services/language-test-preparation/'], ['German level needed for jobs', '/resources/german-level-for-jobs-in-germany/']),
       ] },
 
@@ -472,27 +462,22 @@ const pagesRaw: Page[] = [
         'Mount Bell service fee stages: [INSERT real stages and amounts]',
       ], after: [
         'Government programmes such as Triple Win, run by NORKA Roots with the German Federal Employment Agency, are another route, and we will tell you honestly if one suits you better.',
-        go(['Full fee breakdown', '/fees/']),
+        'Fees are explained and given in writing during your consultation.',
       ] },
 
       { type: 'prose', h2: 'How Mount Bell Supports Your Move', body: [
         `Mount Bell holds Ministry of External Affairs Recruiting Agent Licence ${licence}, which you can check on the <a href="${site.licence.verifyUrl}" target="_blank" rel="noopener">eMigrate portal</a> before you pay anything. For Germany nurse recruitment from Kerala, our support covers every stage.`,
       ], list: [
         'One nurse adviser handles your file from assessment to arrival',
-        'German classes and exam preparation at our Thrissur centre',
+        'German classes online, levels A1 to B2, 45 days per module',
         'Document checks before your recognition application goes to the state authority',
         'Interview practice in German, based on real ward scenarios',
         'Ethical nurse recruitment Germany standards: we follow the WHO Global Code of Practice and never promise a guaranteed job or visa',
         'Online consultations for nurse migration to Germany from India, not only from Kerala',
-        'Practical briefings on daily life, banking and housing for Kerala nurses in Germany',
-      ] },
-
-      { type: 'prose', h2: 'Nurse Story', body: [
-        'Real stories from Kerala nurses in Germany show you what each stage feels like and how Germany nurse recruitment from Kerala works in real life.',
       ] },
 
       { type: 'faq', h2: 'Frequently Asked Questions', items: [
-        { q: 'How long does Germany nurse recruitment from Kerala take?', a: 'Most nurses take 12 to 18 months from first assessment to arrival [VERIFY]. German classes take the longest, often 9 to 12 months to reach B2. Nurses who already hold B1 or B2 move faster. Your adviser gives you a written timeline after the first assessment.' },
+        { q: 'How long does Germany nurse recruitment from Kerala take?', a: 'Most nurses take 12 to 18 months from first assessment to arrival [VERIFY]. German classes run online at 45 days per module, from A1 to B2. Nurses who already hold B1 or B2 move faster. Your adviser gives you a written timeline after the first assessment.' },
         { q: 'Can I work as a nurse in Germany without IELTS?', a: 'Yes. Germany asks for German, not English, so you do not need IELTS or OET. You do need a recognised German exam, usually B1 to apply and B2 for full recognition [VERIFY].' },
         { q: 'Can GNM nurses apply?', a: 'Yes. GNM nurses can apply, but the state authority may ask for an adaptation course or a knowledge test to close training gaps [VERIFY]. BSc nurses usually move faster. A free assessment tells you where you stand.' },
         { q: 'How much does a nurse earn in Germany?', a: 'ODEPC advertised 2,400 to 4,000 euros a month for nurses in 2024. Pay rises once you move into Pflegefachkraft jobs after full recognition, and with experience, shift allowances and collective agreements. Nursing jobs in Germany for Indians follow the same pay rules as for German nurses [VERIFY].' },
@@ -570,7 +555,7 @@ const pagesRaw: Page[] = [
         'OET for Malta nurses: accepted by many employers as an alternative [VERIFY]',
         'Maltese: not required for registration',
       ], after: [
-        'Mount Bell runs OET and IELTS preparation at our Thrissur centre.',
+        'Mount Bell runs a 1 month IELTS course online, with flexible timing.',
         go(['Language and test preparation', '/services/language-test-preparation/'], ['OET vs IELTS for nurses', '/resources/oet-vs-ielts-for-nurses/']),
       ] },
 
@@ -610,8 +595,7 @@ const pagesRaw: Page[] = [
         'Permit, visa fees, medicals and travel',
         'Mount Bell service fee stages: [INSERT real stages and amounts]',
       ], after: [
-        'Every Mount Bell fee is written down before you start, so Malta nurse jobs for Indians never come with hidden charges from us.',
-        go(['Full fee breakdown', '/fees/']),
+        'Fees are explained and given in writing during your consultation.',
       ] },
 
       { type: 'prose', h2: 'How Mount Bell Supports Your Move', body: [
@@ -619,16 +603,12 @@ const pagesRaw: Page[] = [
       ], list: [
         'One nurse adviser handles your file from assessment to arrival',
         'A shortlist of Malta nursing jobs for Kerala nurses that matches your experience',
-        'OET and IELTS preparation at our Thrissur centre',
+        'IELTS preparation: a 1 month course, online with flexible timing',
         'Document checks before your registration file goes to the council',
         'Interview practice based on real Maltese ward scenarios',
         'Ethical nurse recruitment Malta standards: we follow the WHO Global Code of Practice and never promise a guaranteed job or permit',
         'Online consultations for Malta nurse recruitment from India, not only from Kerala',
         'Practical briefings on housing, banking and life in Malta for Indian nurses',
-      ] },
-
-      { type: 'prose', h2: 'Nurse Story', body: [
-        'Real stories from Kerala nurses in Malta show how Malta nurse jobs for Indians work in real life, from the bridging stage to the first months.',
       ] },
 
       { type: 'faq', h2: 'Frequently Asked Questions', items: [
@@ -662,7 +642,7 @@ const pagesRaw: Page[] = [
         ['Employers', 'nursing jobs in Maldives sit in government hospitals, private hospitals in Malé, atoll health centres and resort clinics'],
         ['Contracts', 'Maldives hospital nurse contracts usually run for one to two years and can be renewed [VERIFY]'],
         ['Permit', 'an employer-sponsored work permit and work visa [VERIFY current process]'],
-        ['Travel time', 'roughly 1 to 1.5 hours by air from Thiruvananthapuram or Kochi to Malé [VERIFY current routes]'],
+        ['Travel time', 'roughly 1 to 1.5 hours by air from Trivandrum or Kochi to Malé [VERIFY current routes]'],
         ['Route to permanent residence', 'none; this is contract work'],
         ['Total time from first assessment to joining', '3 to 6 months [VERIFY]'],
       ] },
@@ -698,8 +678,7 @@ const pagesRaw: Page[] = [
         'How long to prepare: usually 4 to 8 weeks for experienced nurses',
         'What follows: Maldives Nursing and Midwifery Council registration, then permission to practise',
       ], after: [
-        'Once licensed, you can work as a nurse in Maldives in any facility that sponsors you [VERIFY]. Our step-by-step exam guide covers the format, syllabus and preparation in detail.',
-        go(['Maldives nursing licence exam guide', '/resources/maldives-nursing-licensing-exam/']),
+        'Once licensed, you can work as a nurse in Maldives in any facility that sponsors you [VERIFY]. Read our <a href="/blog/maldives-nursing-licensing-exam/">guide to the Maldives nursing licensing exam</a>.',
       ] },
 
       { type: 'prose', h2: 'Nurse Visa Maldives and Contracts', body: [
@@ -729,11 +708,11 @@ const pagesRaw: Page[] = [
       ] },
 
       { type: 'prose', h2: 'Pay, Costs and Family', body: [], list: [
-        'Pay: the nurse salary in Maldives depends on the employer, location and specialty; our salary guide covers current ranges [VERIFY]',
+        'Pay: the nurse salary in Maldives depends on the employer, location and specialty',
         'Costs: the cost of nurse migration to Maldives is low compared with Europe, because there is no new language to learn and no long training period',
-        'Costs to plan for: licensing exam and verification fees, medicals, document attestation and Mount Bell service fee stages [INSERT real amounts]',
+        'Costs to plan for: licensing exam and verification fees, medicals, document attestation and the Mount Bell service fee',
         'Family visa for nurses in Maldives: dependants may be possible on some contracts, but many nurses go alone at first [VERIFY]',
-      ], after: [go(['Maldives healthcare salaries and contracts', '/resources/maldives-healthcare-salaries/'], ['Full fee breakdown', '/fees/'])] },
+      ], after: ['Fees are explained and given in writing during your consultation.'] },
 
       { type: 'prose', h2: 'Why Kerala Nurses Choose the Maldives', body: [
         'Registered nurse jobs in Maldives suit nurses who want overseas experience without a long wait.',
@@ -757,10 +736,6 @@ const pagesRaw: Page[] = [
         'Ethical nurse recruitment Maldives standards: we follow the WHO Global Code of Practice and never promise a guaranteed job',
         'Online consultations for Maldives nurse recruitment from India, not only from Kerala',
         'A pre-departure briefing on island life, banking and housing for Kerala nurses in Maldives',
-      ] },
-
-      { type: 'prose', h2: 'Nurse Story', body: [
-        'Real stories from Kerala nurses in Maldives show what island postings look like and how registered nurse jobs in Maldives work day to day.',
       ] },
 
       { type: 'faq', h2: 'Frequently Asked Questions', items: [
@@ -871,7 +846,6 @@ const pagesRaw: Page[] = [
         'Help planning Danish study while you work elsewhere',
         'Ethical nurse recruitment Denmark standards: we do not take fees for Denmark applications while the quota is zero [CONFIRM], and we never promise a job or permit',
         'Denmark nursing jobs for Kerala nurses will be our priority list if the quota reopens',
-        'Practical guidance on life in Denmark for Indian nurses, so you know what to expect before you commit',
       ] },
 
       { type: 'faq', h2: 'Frequently Asked Questions', items: [
@@ -1028,7 +1002,7 @@ const pagesRaw: Page[] = [
           'Visa fee and travel, which some employers cover',
           'Mount Bell service fee stages: [INSERT real stages and amounts]',
         ],
-        after: [go(['Full fee breakdown', '/fees/'])],
+        after: ['Fees are explained and given in writing during your consultation.'],
       },
       {
         type: 'prose',
@@ -1039,16 +1013,9 @@ const pagesRaw: Page[] = [
         list: [
           'One nurse adviser handles your file from assessment to your NMC PIN',
           'A shortlist of NHS nurse jobs for Indians that matches your specialty',
-          'OET, IELTS and CBT preparation at our Thrissur centre, plus OSCE orientation',
+          'IELTS preparation online (1 month course), plus CBT preparation and OSCE orientation',
           'Interview practice for NHS nurse jobs for Indians, based on competency questions',
           'Ethical nurse recruitment UK standards: we follow the WHO Global Code of Practice and never promise a job or visa',
-        ],
-      },
-      {
-        type: 'prose',
-        h2: 'Nurse Story',
-        body: [
-          'Real stories from Kerala nurses in the UK show how UK nurse jobs for Indian nurses work in practice, from the OSCE weeks to the first months on a ward.',
         ],
       },
       {
